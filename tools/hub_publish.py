@@ -7,6 +7,8 @@ Two steps, run from the repo root after downloading from the Sa hub artifact:
   2) python3 tools/hub_publish.py build  --tab K --hub-html HUB.html [--order ORDER.json] --bundles DIR
        builds the PDF (<25 MiB, links and bookmarks kept) and adds it to state/catalogues + public/catalogues
 ORDER.json is the hub db document orders/<K>; without it the booklet's own page list (or refs) is used.
+COVERS.json (--covers) is the hub db document ui/covers: the cover page and colour chosen on the hub's Home,
+drawn onto page 1 exactly as the hub does, so the site shows the same cover as the app.
 """
 import os, sys, re, json, argparse, tempfile, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,9 +42,9 @@ def order_of(data, tab, order_path):
     d = data["docs"][tab]
     return d.get("refs") or [f"{tab}:{i}" for i in range(len(d["pages"]))]
 
-def needs(data, order):
+def needs(data, order, extra=()):
     out = set()
-    for r in order:
+    for r in list(order) + list(extra):
         doc, i = r.split(":"); out.add(f"v/{doc}-{data['docs'][doc]['pages'][int(i)]['v'][0]:02d}.jpg")
     return sorted(out)
 
@@ -50,16 +52,22 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["needs", "build"])
     ap.add_argument("--tab", required=True); ap.add_argument("--hub-html", required=True)
     ap.add_argument("--order"); ap.add_argument("--bundles"); ap.add_argument("--mb", type=float, default=23.5)
+    ap.add_argument("--covers")
     a = ap.parse_args()
     data = hub_data(a.hub_html); order = order_of(data, a.tab, a.order)
     if a.cmd == "needs":
-        print("\n".join(needs(data, order))); sys.exit()
+        sys.path.insert(0, HERE); import catpdf
+        cv = {}
+        if a.covers and os.path.exists(a.covers):
+            c = json.load(open(a.covers)); c = c.get("data", c); cv = c.get("covers", c)
+        cfg = catpdf.cover_cfg(data["docs"], a.tab, order, cv)
+        print("\n".join(needs(data, order, [cfg["r"]] if cfg else []))); sys.exit()
     title, fa, group = HUB.get(a.tab, (data["docs"][a.tab].get("name", a.tab).replace("_", " "), "", "other"))
     tmp = tempfile.mkdtemp()
     dj = os.path.join(tmp, "sa-data.json"); json.dump(data, open(dj, "w"))
     oj = os.path.join(tmp, "order.json"); json.dump({"order": order}, open(oj, "w"))
     pdf = os.path.join(tmp, "out.pdf"); cov = os.path.join(tmp, "cover.jpg")
-    r = subprocess.run([sys.executable, os.path.join(HERE, "catpdf.py"), dj, oj, a.bundles, pdf, cov, "--doc", a.tab, "--mb", str(a.mb)],
+    r = subprocess.run([sys.executable, os.path.join(HERE, "catpdf.py"), dj, oj, a.bundles, pdf, cov, "--doc", a.tab, "--mb", str(a.mb)] + (["--covers", a.covers] if a.covers and os.path.exists(a.covers) else []),
                        capture_output=True, text=True)
     if r.returncode: raise SystemExit(r.stderr)
     info = json.loads(r.stdout.strip().splitlines()[-1])

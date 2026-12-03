@@ -33,17 +33,69 @@ def encode(b, q, maxw):
     out = io.BytesIO(); im.save(out, 'JPEG', quality=q, optimize=True, progressive=True, subsampling=2)
     return out.getvalue(), im.width, im.height, (1 if im.mode == 'L' else 3)
 
+# ---- cover: a chosen page + the Sa title package, exactly as the hub draws it (drawPackage/coverBlob) ----
+ASSETS = __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'assets')
+LOGO = {'w': ('Sa-logo-white.png', (220, 220, 3896, 2190)), 'b': ('Sa-logo-black.png', (97, 97, 1721, 969))}
+INK = {'w': (255, 255, 255), 'g': (140, 140, 140), 'b': (21, 21, 21)}
+COV_X, COV_Y = 885/1754, 1169/(1754*1.41391)
+
+def cover_cfg(data, tab, order, covers):
+    """Port of the hub's covCfg(k). covers = db ui/covers 'covers' map."""
+    if not order: return None
+    u = covers.get(tab) if covers else None
+    u = {'r': u} if isinstance(u, str) else (u if isinstance(u, dict) else {})
+    d = data[tab].get('cover'); first = order[0]
+    def valid(r):
+        try: dd, i = r.split(':'); return 0 <= int(i) < len(data[dd]['pages'])
+        except Exception: return False
+    r = u.get('r') if u.get('r') and valid(u['r']) else None
+    if not r and d and first == d.get('r'): r = d['r']
+    if not r or (not d and r == first): return None
+    return {'r': r, 'col': u.get('col') if u.get('col') in ('w', 'b', 'g') else '', 'sub': SUB.get(tab, '')}
+SUB = {'pl': 'Price List', 'cat': '', 'ct': 'Text Catalog', 'info': 'Technical Book', 's1': 'Set 01', 's2': 'Set 02', 'tb': 'Single Sheets',
+       'pn': 'Piano', 'lt': 'Lighting', 'dt': 'Dining & Coffee Tables', 'se': 'Seating', 'gift': 'Gift', 'sg': 'Seating Guide'}
+
+def make_cover(data, cfg, bdir):
+    from PIL import ImageDraw, ImageFont
+    d, i, p = page_of(data, cfg['r']); im = Image.open(io.BytesIO(raw_bytes(bdir, d, p))).convert('RGB')
+    W, H = im.size; u = W/1754 * (data['cat']['pages'][0]['pw'] / p['pw'])
+    x, y = COV_X*W, COV_Y*H
+    bx, by = max(0, x-241*u), max(0, y-195*u); bw, bh = max(1, min(W-bx, 482*u)), max(1, min(H-by, 390*u))
+    box = im.crop((int(bx), int(by), int(bx+bw) or 1, int(by+bh) or 1)); px = list(box.getdata())[::6]
+    dark = bool(px) and sum(0.3*a+0.59*b+0.11*c for a, b, c in px)/len(px)/255 > 0.62
+    col = cfg['col'] or ('b' if dark else 'w'); ink = INK[col]
+    ox, oy = x-885*u, y-1169*u; T = lambda a, b: (ox+a*u, oy+b*u)
+    fn, bb = LOGO['w' if col == 'w' else 'b']; L = Image.open(f'{ASSETS}/{fn}').convert('RGBA')
+    s = 472/(bb[2]-bb[0]); ih = (bb[3]-bb[1])*s
+    if col == 'g': L = Image.merge('RGBA', [Image.new('L', L.size, v) for v in ink] + [L.split()[-1]])
+    L = L.resize((max(1, round(L.width*s*u)), max(1, round(L.height*s*u))), Image.LANCZOS)
+    im = im.convert('RGBA'); lx, ly = T(644-bb[0]*s, 1227-ih-bb[1]*s); im.alpha_composite(L, (round(lx), round(ly)))
+    g = ImageDraw.Draw(im); font = f'{ASSETS}/IBMPlexMono-Light.ttf'
+    def spread(t, x0, x1, base, cap):
+        ch = list(t); n = len(ch); fs = cap/0.7
+        F = lambda: ImageFont.truetype(font, max(1, round(fs*u)))
+        f = F(); adv = f.getlength('M')/u; pitch = (x1-x0-adv)/(n-1) if n > 1 else 0
+        if n > 1 and adv > pitch*0.95: fs *= pitch*0.95/adv; f = F(); adv = f.getlength('M')/u
+        c0, c1 = x0+adv/2, x1-adv/2
+        for k, c in enumerate(ch): g.text(T(c0+(c1-c0)*k/(n-1) if n > 1 else (x0+x1)/2, base), c, font=f, fill=ink+(255,), anchor='ms')
+    spread('2026', 1017, 1126, 1227, 22); spread('EDITIONS', 694, 1126, 1307, 41)
+    if cfg.get('sub'): spread(cfg['sub'].upper(), 694, 1126, 1357, 26)
+    out = io.BytesIO(); im.convert('RGB').save(out, 'JPEG', quality=90); return out.getvalue(), p
+
 def pdfstr(s):
     try: s.encode('latin-1'); return '(' + s.replace('\\', '\\\\').replace('(', '\\(').replace(')', '\\)') + ')'
     except UnicodeEncodeError: return '<FEFF' + s.encode('utf-16-be').hex().upper() + '>'
 
 def n2(v): return ('%.2f' % v).rstrip('0').rstrip('.')
 
-def build(data, order, bdir, doc, budget, maxw=1300):
+def build(data, order, bdir, doc, budget, maxw=1300, cover=None):
     N = len(order); pos = {r: x for x, r in enumerate(order)}
     raws = []
     for r in order:
         d, i, p = page_of(data, r); raws.append(raw_bytes(bdir, d, p))
+    cvp = None
+    if cover: raws[0], cvp = make_cover(data, cover, bdir)
+    pg = lambda x: cvp if (cvp and x == 0) else page_of(data, order[x])[2]
     # pick one quality for the whole book from a sample, then confirm on the full set
     step = max(1, N // 80); sample = list(range(0, N, step))
     def est(q, w):
@@ -65,7 +117,7 @@ def build(data, order, bdir, doc, budget, maxw=1300):
     links = []
     for x, r in enumerate(order):
         d, i, p = page_of(data, r); L2 = []
-        for L in p.get('l', []):
+        for L in ([] if (cvp and x == 0) else p.get('l', [])):
             if L.get('u'): L2.append((L, None))
             elif 'p' in L:
                 t = f"{L.get('d', d)}:{L['p']}"
@@ -81,7 +133,7 @@ def build(data, order, bdir, doc, budget, maxw=1300):
     obj(1, f"<< /Type /Catalog /Pages 2 0 R{f' /Outlines {olroot} 0 R /PageMode /UseOutlines' if ol else ''} >>")
     obj(2, f"<< /Type /Pages /Count {N} /Kids [{' '.join(f'{P(x)} 0 R' for x in range(N))}] >>")
     for x, r in enumerate(order):
-        d, i, p = page_of(data, r); W, H = p['pw'], p['ph']; b, w, h, c = enc[x]
+        p = pg(x); W, H = p['pw'], p['ph']; b, w, h, c = enc[x]
         a = ann[x]
         obj(P(x), f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {n2(W)} {n2(H)}] /Resources << /XObject << /Im0 {P(x)+1} 0 R >> >> /Contents {P(x)+2} 0 R{(' /Annots [' + ' '.join(f'{v} 0 R' for v in a) + ']') if a else ''} >>")
         obj(P(x)+1, f"<< /Type /XObject /Subtype /Image /Width {w} /Height {h} /ColorSpace {'/DeviceGray' if c == 1 else '/DeviceRGB'} /BitsPerComponent 8 /Filter /DCTDecode /Length {len(b)} >>\nstream\n", b, '\nendstream')
@@ -114,8 +166,13 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     for x in ('data', 'order', 'bundles', 'out', 'cover'): ap.add_argument(x)
     ap.add_argument('--doc', default='cat'); ap.add_argument('--mb', type=float, default=23.5)
+    ap.add_argument('--covers', help='db ui/covers document (JSON) for the hub cover settings')
     a = ap.parse_args(); data, order = load(a)
-    pdf, cov, choice = build(data, order, a.bundles, a.doc, a.mb * 1048576)
+    cv = {}
+    if a.covers:
+        c = json.load(open(a.covers)); c = c.get('data', c); cv = c.get('covers', c)
+    cfg = cover_cfg(data, a.doc, order, cv)
+    pdf, cov, choice = build(data, order, a.bundles, a.doc, a.mb * 1048576, cover=cfg)
     open(a.out, 'wb').write(pdf)
     im = Image.open(io.BytesIO(cov)).convert('RGB'); im.thumbnail((720, 1100), Image.LANCZOS); im.save(a.cover, 'JPEG', quality=84, optimize=True, progressive=True)
     print(json.dumps({'pages': len(order), 'bytes': len(pdf), 'quality': choice[0], 'width': choice[1], 'cover': [im.width, im.height]}))

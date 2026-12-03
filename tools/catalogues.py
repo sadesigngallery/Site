@@ -46,10 +46,11 @@ def add(a):
     stamp = datetime.date.today().isoformat()
     t = a.title if a.title.lower().startswith("sa editions") else "Sa Editions " + a.title
     pdf_name = f"{slug(t)}.pdf"
-    cov_name = f"{a.id}-cover-{stamp}.jpg"
+    import hashlib
+    cov_name = f"{a.id}-cover-{stamp}-{hashlib.md5(open(a.cover, 'rb').read()).hexdigest()[:6]}.jpg"   # new name per cover: no stale browser cache
     shutil.copy(a.pdf, os.path.join(SRC, pdf_name)); shutil.copy(a.cover, os.path.join(SRC, cov_name))
     w, h = Image.open(a.cover).size
-    item = {"id": a.id, "title": a.title, "fa": a.fa or "", "g": a.group, "pdf": f"/catalogues/{pdf_name}",
+    item = {"id": a.id, "title": a.title, "fa": a.fa or "", "g": a.group, "pdf": f"/catalogues/{pdf_name}", "v": hashlib.md5(open(a.pdf, "rb").read()).hexdigest()[:8],
             "cover": f"/catalogues/{cov_name}", "pages": a.pages, "bytes": size, "date": stamp, "cw": w, "ch": h}
     items = [x for x in d["items"] if x["id"] != a.id]
     pos = next((i for i, x in enumerate(d["items"]) if x["id"] == a.id), len(items))
