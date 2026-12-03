@@ -12,6 +12,84 @@
    "date": "2026-11-21",
    "cw": 720,
    "ch": 1019
+  },
+  {
+   "id": "pn",
+   "title": "Piano",
+   "fa": "پیانو",
+   "g": "family",
+   "pdf": "/catalogues/Sa-Editions-Piano.pdf",
+   "cover": "/catalogues/pn-cover-2026-12-03.jpg",
+   "pages": 46,
+   "bytes": 7013093,
+   "date": "2026-12-03",
+   "cw": 720,
+   "ch": 1019
+  },
+  {
+   "id": "se",
+   "title": "Seating",
+   "fa": "نشیمن",
+   "g": "family",
+   "pdf": "/catalogues/Sa-Editions-Seating.pdf",
+   "cover": "/catalogues/se-cover-2026-12-03.jpg",
+   "pages": 241,
+   "bytes": 22691821,
+   "date": "2026-12-03",
+   "cw": 720,
+   "ch": 1019
+  },
+  {
+   "id": "dt",
+   "title": "Dining and Coffee Tables",
+   "fa": "میز نهارخوری و جلومبلی",
+   "g": "family",
+   "pdf": "/catalogues/Sa-Editions-Dining-and-Coffee-Tables.pdf",
+   "cover": "/catalogues/dt-cover-2026-12-03.jpg",
+   "pages": 104,
+   "bytes": 9786822,
+   "date": "2026-12-03",
+   "cw": 720,
+   "ch": 1019
+  },
+  {
+   "id": "lt",
+   "title": "Lighting",
+   "fa": "نورپردازی",
+   "g": "family",
+   "pdf": "/catalogues/Sa-Editions-Lighting.pdf",
+   "cover": "/catalogues/lt-cover-2026-12-03.jpg",
+   "pages": 60,
+   "bytes": 4808067,
+   "date": "2026-12-03",
+   "cw": 720,
+   "ch": 1019
+  },
+  {
+   "id": "sg",
+   "title": "Seating Guide",
+   "fa": "راهنمای نشیمن",
+   "g": "technical",
+   "pdf": "/catalogues/Sa-Editions-Seating-Guide.pdf",
+   "cover": "/catalogues/sg-cover-2026-12-03.jpg",
+   "pages": 30,
+   "bytes": 3853085,
+   "date": "2026-12-03",
+   "cw": 720,
+   "ch": 405
+  },
+  {
+   "id": "info",
+   "title": "Technical Book",
+   "fa": "کتاب فنی",
+   "g": "technical",
+   "pdf": "/catalogues/Sa-Editions-Technical-Book.pdf",
+   "cover": "/catalogues/info-cover-2026-12-03.jpg",
+   "pages": 83,
+   "bytes": 6386538,
+   "date": "2026-12-03",
+   "cw": 720,
+   "ch": 1019
   }
  ]
 }
