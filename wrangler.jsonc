@@ -1,9 +1,14 @@
 {
   // Cloudflare Workers Builds deploys public/ as static assets.
+  // Only /members (the private collections) runs worker.js first, to ask for the password;
+  // every other request is served straight from public/ as before.
   "name": "site",
   "compatibility_date": "2026-06-01",
+  "main": "worker.js",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/members", "/members.html", "/members/*"]
   }
 }

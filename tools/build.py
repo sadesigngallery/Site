@@ -94,6 +94,10 @@ def main(app_html, photos, films):
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
+    # private collections (Love Collection, Future Fossils): their pictures go to public/members/i,
+    # which worker.js serves only after the members' password; the public page gets none of them.
+    private = private_keys(s, pack)
+    mpack = json.loads(json.dumps(pack))
     moved = 0
     for group, folder in (("IMG", "i"), ("AL", "a")):
         os.makedirs(os.path.join(OUT, folder), exist_ok=True)
@@ -104,12 +108,23 @@ def main(app_html, photos, films):
             raw = base64.b64decode(m.group(2))
             h = hashlib.sha1(raw).hexdigest()[:10]
             safe = re.sub(r"[^A-Za-z0-9_-]", "_", key)
-            name = f"{folder}/{safe}.{h}.{EXT[m.group(1)]}"
+            if group == "IMG" and key in private:
+                name = f"members/i/{safe}.{h}.{EXT[m.group(1)]}"
+                os.makedirs(os.path.join(OUT, "members", "i"), exist_ok=True)
+                pack[group][key] = ""
+            else:
+                name = f"{folder}/{safe}.{h}.{EXT[m.group(1)]}"
+                pack[group][key] = name
             with open(os.path.join(OUT, name), "wb") as f:
                 f.write(raw)
-            pack[group][key] = name
+            mpack[group][key] = name
             moved += 1
-    s = s[:i] + "const PACK=" + json.dumps(pack, separators=(",", ":"), ensure_ascii=False) + ";" + s[j:]
+    pack["LS"] = []
+    dumps = lambda o: json.dumps(o, separators=(",", ":"), ensure_ascii=False)
+    sm = s[:i] + "const PACK=" + dumps(mpack) + ";" + s[j:]
+    s = s[:i] + "const PACK=" + dumps(pack) + ";" + s[j:]
+    sm = sm.replace("const APP=1;", "const APP=3;", 1)
+    s = strip_private_text(s)
 
     # 2b) every other large inline file (films, posters, fonts, logo, pattern tiles) -> its own hashed file,
     #     so the page itself stays small and the browser caches and streams these separately
@@ -128,8 +143,10 @@ def main(app_html, photos, films):
         moved += 1
         return name
     s = re.sub(r"data:([a-z]+/[a-z0-9.+-]+);base64,([A-Za-z0-9+/=]{4000,})", _out, s)
+    sm = re.sub(r"data:([a-z]+/[a-z0-9.+-]+);base64,([A-Za-z0-9+/=]{4000,})", _out, sm)
 
     s = unwrap(s)
+    sm = unwrap(sm)
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(s)
 
@@ -159,6 +176,12 @@ def main(app_html, photos, films):
     s = s.replace("</head>", '<link rel="icon" href="/favicon.ico?v=4" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png?v=4"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4"></head>', 1)
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(s)
+    # the members' page (served at /members behind worker.js): same app in its private-collections mode
+    sm = re.sub(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', "", sm)
+    sm = sm.replace("</head>", '<meta name="robots" content="noindex,nofollow"><link rel="icon" href="/favicon.ico?v=4" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4"></head>', 1)
+    with open(os.path.join(OUT, "members.html"), "w", encoding="utf-8") as f:
+        f.write(sm)
+    print(f"members page: {len(private)} private pictures in public/members/i, members.html {os.path.getsize(os.path.join(OUT, 'members.html'))/1e6:.1f} MB")
     size = os.path.getsize(os.path.join(OUT, "index.html"))
     print(f"moved {moved} pictures out of the page; index.html is now {size/1e6:.1f} MB")
     # downloadable catalogues published from Sa hub: state/catalogues/* -> public/catalogues/ (see tools/catalogues.py)
@@ -174,6 +197,53 @@ def main(app_html, photos, films):
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 shutil.copy(src, dst)
         print("copied the test page (state/testpage) into public/")
+
+
+def private_keys(s, pack):
+    """Picture keys of the private collections: Love Seat (PACK.LS) and Future Fossils (JEWEL, JSINGLE)."""
+    keys = {k for x in pack.get("LS", []) for k in x.get("imgs", [])}
+    for name in ("JEWEL", "JSINGLE"):
+        m = re.search(r"const %s=\[([^\]]*)\]" % name, s)
+        if m:
+            keys |= set(re.findall(r'"([^"]+)"', m.group(1)))
+    return keys
+
+
+def _object_end(s, k):
+    """Index just past the JS object literal that starts at s[k] == '{' (strings respected)."""
+    d, q, esc = 0, None, False
+    for p in range(k, len(s)):
+        c = s[p]
+        if q:
+            if esc: esc = False
+            elif c == "\\": esc = True
+            elif c == q: q = None
+            continue
+        if c in "\"'`": q = c
+        elif c == "{": d += 1
+        elif c == "}":
+            d -= 1
+            if d == 0: return p + 1
+    raise SystemExit("unbalanced object literal")
+
+
+def strip_private_text(s):
+    """The public page keeps no Love Collection texts (they live only in members.html)."""
+    i = s.find("const LTXT=")
+    if i >= 0:
+        k = s.find("{", i); e = _object_end(s, k)
+        s = s[:k] + "{en:{},fa:{}}" + s[e:]
+    i = s.find("const TRX=")
+    if i >= 0:
+        k = s.find("{", i); e = _object_end(s, k)
+        try:
+            trx = json.loads(s[k:e])
+            for v in trx.values():
+                if isinstance(v, dict): v.pop("love", None)
+            s = s[:k] + json.dumps(trx, separators=(",", ":"), ensure_ascii=False) + s[e:]
+        except ValueError:
+            print("note: TRX is not plain JSON; its Love Collection texts were left in place")
+    return s
 
 
 def seo_pages(s):
