@@ -166,13 +166,6 @@ dl.spec dt,dl.spec dd{margin:0;padding:7px 0}
 dl.spec dt{color:var(--graphite);font-size:.86rem;padding-inline-end:22px}
 dl.spec dd{font-size:.93rem}
 dl.spec dd small{color:var(--graphite)}
-.prices{display:grid;grid-template-columns:1fr 1fr;background:var(--lacquer)}
-.prices div{padding:12px 16px}
-.prices div+div{border-inline-start:1px solid var(--hair)}
-.prices small{display:block;color:var(--graphite);font-size:.8rem}
-.prices strong{display:block;font-weight:500;font-size:1.3rem;line-height:1.35}
-.prices .u{font-size:.8rem;font-weight:400}
-.prices.ask{grid-template-columns:1fr}
 .note{color:var(--graphite);font-size:.8rem;margin:6px 0 0}
 .enq{display:grid;gap:0;padding:34px 18px 0}
 .enq p{margin:0 0 6px;color:var(--graphite);font-size:.8rem;font-weight:300}
@@ -3087,80 +3080,80 @@ const CATS=[
 ];
 
 const P=[];
-function p(id,fa,en,cat,dims,seats,bw,col,year,x){/* v156: studio dates */year=({raf:2026,varaa:2026,miyan:2020,saken:2012})[id]||(cat==="light"?2025:year);P.push(Object.assign({id,fa,en,cat,dims,seats,bw,col,year},x||{}))}
-function v(label,dims,seats,bw,col,glass){return{label,dims,seats,bw,col,glass}}
+function p(id,fa,en,cat,dims,seats,year,x){/* v156: studio dates */year=({raf:2026,varaa:2026,miyan:2020,saken:2012})[id]||(cat==="light"?2025:year);P.push(Object.assign({id,fa,en,cat,dims,seats,year},x||{}))}
+function v(label,dims,seats,glass){return{label,dims,seats,glass}}
 const G=(shape,size)=>({shape,size});
 
-p("sin-d","سین","Sin","dining",[85,85,75],"4-8",280,300,2012,{glass:G("round","Ø120 / 140"),kg:26});
-p("mim-d","میم","Mim","dining",[75,75,75],"4-8",280,300,2013,{glass:G("round","Ø120 / 140"),kg:17});
-p("dosin","دوسین","Dosin","dining",[103,103,75],"6-12",310,340,2011,{glass:G("round","Ø120 / 140")});
-p("rar","رَر","Rar","dining",[134,134,73],"8-12",560,600,2019,{glass:G("round","Ø150"),kg:45});
-p("noghte-d","نقطه","Noghte","dining",[75,75,75],"4",245,260,null,{glass:G("square","120 × 120"),kg:25});
-p("had","حد","Had","dining",null,null,null,null,2023,{variants:[v("1",[180,87,72],"8-10",450,500,G("rect","110 × 260")),v("2",[250,90,72],"10-12",490,540,G("rect","110 × 360"))]});
+p("sin-d","سین","Sin","dining",[85,85,75],"4-8",2012,{glass:G("round","Ø120 / 140"),kg:26});
+p("mim-d","میم","Mim","dining",[75,75,75],"4-8",2013,{glass:G("round","Ø120 / 140"),kg:17});
+p("dosin","دوسین","Dosin","dining",[103,103,75],"6-12",2011,{glass:G("round","Ø120 / 140")});
+p("rar","رَر","Rar","dining",[134,134,73],"8-12",2019,{glass:G("round","Ø150"),kg:45});
+p("noghte-d","نقطه","Noghte","dining",[75,75,75],"4",null,{glass:G("square","120 × 120"),kg:25});
+p("had","حد","Had","dining",null,null,2023,{variants:[v("1",[180,87,72],"8-10",G("rect","110 × 260")),v("2",[250,90,72],"10-12",G("rect","110 × 360"))]});
 
-p("hich","هیچ","Hich","desk",[230,96,132],null,840,900,2017);
-p("vav","واو","Vav","desk",[250,66,79],null,560,620,2017);
-p("kazh-desk","کژ","Kazh","desk",[170,71,75],null,350,380,null,{top:"170 × 71"});
+p("hich","هیچ","Hich","desk",[230,96,132],null,2017);
+p("vav","واو","Vav","desk",[250,66,79],null,2017);
+p("kazh-desk","کژ","Kazh","desk",[170,71,75],null,null,{top:"170 × 71"});
 
-p("de","دِ","De","side",[78,41,41],null,200,220,2016,{glass:G("rect","110 × 80"),kg:13});
-p("noghte-s","نقطه","Noghte","side",[49,49,49],null,170,180,2019,{glass:G("square","60 × 60"),kg:12});
-p("nun","نون","Nun","side",[56,56,38],null,75,85,2015,{glass:G("round","Ø65"),kg:8});
-p("kazh-s","کژ","Kazh","side",[60,55,67],null,200,220,2012,{top:"Ø55",kg:9});
+p("de","دِ","De","side",[78,41,41],null,2016,{glass:G("rect","110 × 80"),kg:13});
+p("noghte-s","نقطه","Noghte","side",[49,49,49],null,2019,{glass:G("square","60 × 60"),kg:12});
+p("nun","نون","Nun","side",[56,56,38],null,2015,{glass:G("round","Ø65"),kg:8});
+p("kazh-s","کژ","Kazh","side",[60,55,67],null,2012,{top:"Ø55",kg:9});
 
-p("shedat","شدت","Shedat","coffee",[85,85,38],null,220,240,2011,{glass:G("round","Ø100 / 110"),kg:18});
-p("saad","صاد","Saad","coffee",[92,92,42],null,260,280,2014,{glass:G("round","Ø110 / 120"),kg:18});
-p("mim-c","میم","Mim","coffee",[75,75,40],null,245,270,2015,{glass:G("round","Ø100 / 110"),kg:13});
-p("sin-c","سین","Sin","coffee",[85,85,40],null,245,270,2014,{glass:G("round","Ø110 / 120"),kg:17});
-p("mad","مد","Mad","coffee",[122,50,44],null,300,320,2012,{glass:G("rect","180 × 80"),kg:18});
-p("miyan","میان","Miyan","coffee",[126,126,40],null,320,340,2014,{glass:G("round","Ø140 / 160")});
-p("noghte-c","نقطه","Noghte","coffee",[73,73,33],null,220,240,2016,{glass:G("square","100 × 100"),kg:28});
+p("shedat","شدت","Shedat","coffee",[85,85,38],null,2011,{glass:G("round","Ø100 / 110"),kg:18});
+p("saad","صاد","Saad","coffee",[92,92,42],null,2014,{glass:G("round","Ø110 / 120"),kg:18});
+p("mim-c","میم","Mim","coffee",[75,75,40],null,2015,{glass:G("round","Ø100 / 110"),kg:13});
+p("sin-c","سین","Sin","coffee",[85,85,40],null,2014,{glass:G("round","Ø110 / 120"),kg:17});
+p("mad","مد","Mad","coffee",[122,50,44],null,2012,{glass:G("rect","180 × 80"),kg:18});
+p("miyan","میان","Miyan","coffee",[126,126,40],null,2014,{glass:G("round","Ø140 / 160")});
+p("noghte-c","نقطه","Noghte","coffee",[73,73,33],null,2016,{glass:G("square","100 × 100"),kg:28});
 
-p("varaa","وَرا","Varaa","console",[205,46,123],null,280,300,null);
-p("raf","رَف","Raf","console",[205,30,130],null,280,300,null);
+p("varaa","وَرا","Varaa","console",[205,46,123],null,null);
+p("raf","رَف","Raf","console",[205,30,130],null,null);
 
-p("har","هَر","Har","console",[122,63,145],null,210,230,2023,{mirror:100});
+p("har","هَر","Har","console",[122,63,145],null,2023,{mirror:100});
 
-p("aa","آ","Ā","light",[58,37,177],null,245,260,null,{light:"up"});
-p("taar","تار","Taar","light",[34,107,170],null,270,290,2024,{light:"down"});
-p("far","فَر","Far","light",[51,55,177],null,270,290,2025,{light:"side"});
-p("hoor","هور","Hoor","light",[85,85,208],null,300,320,null,{light:"lr"});
-p("herva","هِروا","Herva","light",[87,52,218],null,300,320,null,{light:"lr"});
-p("mah","ماه","Mah","light",[55,30,175],null,245,270,null,{light:"down"});
+p("aa","آ","Ā","light",[58,37,177],null,null,{light:"up"});
+p("taar","تار","Taar","light",[34,107,170],null,2024,{light:"down"});
+p("far","فَر","Far","light",[51,55,177],null,2025,{light:"side"});
+p("hoor","هور","Hoor","light",[85,85,208],null,null,{light:"lr"});
+p("herva","هِروا","Herva","light",[87,52,218],null,null,{light:"lr"});
+p("mah","ماه","Mah","light",[55,30,175],null,null,{light:"down"});
 
-p("meh","مِه","Meh","lounge",[200,70,95],null,650,750,2026);
-p("par","پَر","Par","lounge",[190,60,90],null,650,750,2026);
-p("vasl","وصل","Vasl","lounge",[192,69,94],null,650,750,2026);
-p("rokh","رُخ","Rokh","lounge",[174,71,92],null,null,null,2026);
+p("meh","مِه","Meh","lounge",[200,70,95],null,2026);
+p("par","پَر","Par","lounge",[190,60,90],null,2026);
+p("vasl","وصل","Vasl","lounge",[192,69,94],null,2026);
+p("rokh","رُخ","Rokh","lounge",[174,71,92],null,2026);
 
-p("be","ب","Be","bench",[177,52,43],"3",305,335,2010,{seat:43});
-p("pe","پ","Pe","bench",null,null,null,null,2010,{seat:44,variants:[v("1",[305,57,60],"5",380,430),v("2",[500,57,60],"7",750,860)]});
-p("te","ت","Te","bench",[220,40,44],"3",305,335,null,{seat:44});
-p("dad","دَد","Dad","bench",null,null,null,null,null,{seat:44,variants:[v("1",[300,65,60],"4",400,450),v("2",[400,65,60],"6",500,550)]});
-p("sad","صد","Sad","bench",[163,63,45],"2",350,385,null,{seat:45});
-p("fe","ف","Fe","bench",[201,102,83],"3",1200,1300,2011,{seat:40});
-p("niki","نیکی","Niki","bench",null,"3",390,430,null,{len:210});
+p("be","ب","Be","bench",[177,52,43],"3",2010,{seat:43});
+p("pe","پ","Pe","bench",null,null,2010,{seat:44,variants:[v("1",[305,57,60],"5"),v("2",[500,57,60],"7")]});
+p("te","ت","Te","bench",[220,40,44],"3",null,{seat:44});
+p("dad","دَد","Dad","bench",null,null,null,{seat:44,variants:[v("1",[300,65,60],"4"),v("2",[400,65,60],"6")]});
+p("sad","صد","Sad","bench",[163,63,45],"2",null,{seat:45});
+p("fe","ف","Fe","bench",[201,102,83],"3",2011,{seat:40});
+p("niki","نیکی","Niki","bench",null,"3",null,{len:210});
 
-p("tan","تَن","Tan","chair",[92,85,106],null,130,140,2026,{seat:45});
-p("ha","ها","Ha","chair",[62,47,80],null,120,130,2012,{seat:45,kg:12});
-p("ney","نِی","Ney","chair",[55,46,61],null,100,110,2026);
+p("tan","تَن","Tan","chair",[92,85,106],null,2026,{seat:45});
+p("ha","ها","Ha","chair",[62,47,80],null,2012,{seat:45,kg:12});
+p("ney","نِی","Ney","chair",[55,46,61],null,2026);
 
-p("ye","ی","Ye","armchair",[92,85,106],null,380,415,2013,{seat:38,kg:36});
-p("ta","طا","Ta","armchair",[110,99,116],null,380,415,2017,{seat:44,kg:37});
-p("kaaf","کاف","Kaaf","armchair",[101,75,86],null,365,400,2021,{seat:40,kg:18});
-p("ke","کِه","Ke","armchair",[81,89,86],null,365,400,2021,{seat:42,kg:18});
-p("ain","عین","Ain","armchair",[87,96,91],null,450,490,2016,{seat:38,kg:26});
-p("saken","ساکن","Saken","armchair",[80,90,90],null,380,415,2015,{seat:40,kg:38});
-p("sahn","صحن","Sahn","armchair",[78,100,67],null,365,400,2025,{seat:37});
-p("re-a","رِ","Re","armchair",[84,97,74],null,415,450,2023,{seat:44});
+p("ye","ی","Ye","armchair",[92,85,106],null,2013,{seat:38,kg:36});
+p("ta","طا","Ta","armchair",[110,99,116],null,2017,{seat:44,kg:37});
+p("kaaf","کاف","Kaaf","armchair",[101,75,86],null,2021,{seat:40,kg:18});
+p("ke","کِه","Ke","armchair",[81,89,86],null,2021,{seat:42,kg:18});
+p("ain","عین","Ain","armchair",[87,96,91],null,2016,{seat:38,kg:26});
+p("saken","ساکن","Saken","armchair",[80,90,90],null,2015,{seat:40,kg:38});
+p("sahn","صحن","Sahn","armchair",[78,100,67],null,2025,{seat:37});
+p("re-a","رِ","Re","armchair",[84,97,74],null,2023,{seat:44});
 
-p("re-s","رِ","Re","sofa",[184,84,74],"3",650,700,2021,{seat:44});
-p("lam","لم","Lam","sofa",[247,77,60],"3",1050,1150,null,{seat:40});
-p("lams","لمس","Lams","sofa",[297,77,60],"4",1050,1150,null,{seat:40});
+p("re-s","رِ","Re","sofa",[184,84,74],"3",2021,{seat:44});
+p("lam","لم","Lam","sofa",[247,77,60],"3",null,{seat:40});
+p("lams","لمس","Lams","sofa",[297,77,60],"4",null,{seat:40});
 
-p("barto","بارتو","Barto","piano",[153,47,131],null,1400,1500,null,{inst:"Korg SV-1"});
-p("seda","صدا","Seda","piano",[160,129,112],null,4800,5000,2019,{inst:"Roland FP-30X"});
-p("vespid","وسپید","Vespid","piano",[223,178,145],null,5000,5300,2019,{inst:"Roland RD-2000"});
-p("oham","اوهام","Oham","piano",[160,175,120],null,7000,7500,null,{inst:"Roland RD-2000"});
+p("barto","بارتو","Barto","piano",[153,47,131],null,null,{inst:"Korg SV-1"});
+p("seda","صدا","Seda","piano",[160,129,112],null,2019,{inst:"Roland FP-30X"});
+p("vespid","وسپید","Vespid","piano",[223,178,145],null,2019,{inst:"Roland RD-2000"});
+p("oham","اوهام","Oham","piano",[160,175,120],null,null,{inst:"Roland RD-2000"});
 
 const ORDER="sin-d mim-d dosin noghte-d rar had hich vav kazh-desk de noghte-s nun kazh-s shedat saad mim-c sin-c mad miyan noghte-c varaa raf har aa taar far hoor herva mah par vasl meh rokh te be pe sad dad fe ha tan ney ye ain ta saken sahn re-a kaaf ke lam lams re-s barto seda vespid oham".split(" ");
 P.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
