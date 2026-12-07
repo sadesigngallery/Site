@@ -5831,6 +5831,9 @@ renderChrome(); route();
 .tsf-ic{display:block;flex:0 0 138px;aspect-ratio:3/2;border:1px solid #e4e1dc;background:#fff;padding:0;margin:0;cursor:pointer;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .tsf-ic:hover{transform:translateY(-3px)}
 .tsf-ic img{width:100%;height:100%;object-fit:contain;display:block}
+.tsf-cv{display:block;flex:0 0 112px;aspect-ratio:707/1000;border:0;background:#fff;padding:0;margin:0;cursor:pointer;box-shadow:0 1px 1px rgba(0,0,0,.08),0 10px 18px -10px rgba(0,0,0,.30);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tsf-cv:hover{transform:translateY(-3px)}
+.tsf-cv img{width:100%;height:100%;object-fit:cover;display:block}
 .tsf-meta{min-width:0}
 .tsf-meta b{display:block;font-weight:400;font-size:.8rem;line-height:1.45;overflow-wrap:anywhere;color:#111}
 .tsf-meta small,.tsf-c{display:block;color:#8a8782;font-size:.72rem;line-height:1.6;font-variant-numeric:tabular-nums}
@@ -5894,8 +5897,7 @@ function viewer(f,at){const T=X();const o=document.createElement("div");o.classN
   if(at){const im=o.querySelector(`img[data-k="${at}"]`);if(im)requestAnimationFrame(()=>{o.scrollTop=im.offsetTop-70})}}
 function pieceBlock(id){const f=rec(id); if(!f) return; const spec=view.querySelector("article.piece .info dl.spec"); if(!spec||view.querySelector(".tsf")) return; const T=X();
   const s=document.createElement("section");s.className="tsf";
-  s.innerHTML=`<h3 class="tsf-h">${T.h}</h3><div class="tsf-row"><button type="button" class="tsf-ic" data-k="0" aria-label="${T.view}"><img src="${url(f,"icon.jpg")}" alt="" loading="lazy"></button><div class="tsf-meta"><b dir="ltr">${f.file}</b><small>PDF · A4 · ${pages(f,T)} · <bdi>${mb(f.bytes)}</bdi></small><small>${cont(f,T)}</small><small>${T.upd} <bdi dir="ltr">${NN(TSDATE)}</bdi></small></div></div>
-   ${f.pages>1?`<div class="tsf-strip">${Array.from({length:f.pages},(_,k)=>`<button type="button" data-k="${k}" aria-label="${NN(k+1)}"><img src="${url(f,"t"+pp(k+1)+".jpg")}" alt="" loading="lazy"><i>${NN(k+1)}</i></button>`).join("")}</div>`:""}
+  s.innerHTML=`<h3 class="tsf-h">${T.h}</h3><div class="tsf-row"><button type="button" class="tsf-cv" data-k="0" aria-label="${T.view}"><img src="${url(f,"t01.jpg")}" alt="" loading="lazy"></button><div class="tsf-meta"><b dir="ltr">${f.file}</b><small>PDF · A4 · ${pages(f,T)} · <bdi>${mb(f.bytes)}</bdi></small><small>${cont(f,T)}</small><small>${T.upd} <bdi dir="ltr">${NN(TSDATE)}</bdi></small></div></div>
    <div class="tsf-act"><button type="button" class="ctg-dl tsf-v" data-k="0"><span>${T.view}</span><i aria-hidden="true">${(()=>{try{return RTL[LG()]?"←":"→"}catch(_){return "→"}})()}</i></button>${dlA(f,T)}</div>`;
   s.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>viewer(f,+b.dataset.k));
   spec.insertAdjacentElement("afterend",s);}
