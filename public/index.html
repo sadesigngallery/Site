@@ -5824,5 +5824,93 @@ renderChrome(); route();
   addEventListener("hashchange",()=>{window.SA_HOMEOPEN=false;setTimeout(run,80)}); addEventListener("load",run); setTimeout(run,600); setTimeout(run,2000);
 })();
 </script>
+<style>/* technical files (PDF per piece) */
+.tsf{margin:30px 0 10px;padding-top:22px;border-top:1px solid #e4e1dc}
+.tsf-h{font-weight:400;font-size:.95rem;margin:0 0 14px;letter-spacing:.01em}
+.tsf-row{display:flex;gap:16px;align-items:center}
+.tsf-ic{display:block;flex:0 0 138px;aspect-ratio:3/2;border:1px solid #e4e1dc;background:#fff;padding:0;margin:0;cursor:pointer;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tsf-ic:hover{transform:translateY(-3px)}
+.tsf-ic img{width:100%;height:100%;object-fit:contain;display:block}
+.tsf-meta{min-width:0}
+.tsf-meta b{display:block;font-weight:400;font-size:.8rem;line-height:1.45;overflow-wrap:anywhere;color:#111}
+.tsf-meta small,.tsf-c{display:block;color:#8a8782;font-size:.72rem;line-height:1.6;font-variant-numeric:tabular-nums}
+.tsf-strip{display:flex;gap:8px;overflow-x:auto;margin:14px 0 2px;padding:2px 1px 6px;scrollbar-width:thin}
+.tsf-strip button{flex:0 0 auto;width:72px;aspect-ratio:707/1000;padding:0;margin:0;border:1px solid #e4e1dc;background:#fff;cursor:pointer;position:relative}
+.tsf-strip img{width:100%;height:100%;object-fit:cover;display:block}
+.tsf-strip i{position:absolute;inset-inline-end:3px;bottom:2px;font-style:normal;font-size:.55rem;color:#8a8782;background:rgba(255,255,255,.85);padding:0 2px}
+.tsf-act{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.tsf-act button.ctg-dl{background:none;border-top:0;border-inline:0;padding-inline:0;cursor:pointer}
+.tsf-all{margin-top:clamp(44px,6vw,80px);padding-top:clamp(28px,3.5vw,44px);border-top:1px solid #e4e1dc}
+.tsf-H{font-weight:400;font-size:1.15rem;margin:0 0 6px}
+.tsf-lead{color:#8a8782;font-size:.8rem;line-height:1.7;max-width:660px;margin:0 0 28px}
+.tsf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}
+@media(min-width:700px){.tsf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.tsf-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 22px}}
+@media(min-width:1280px){.tsf-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tsf-card{min-width:0;display:flex;flex-direction:column}
+.tsf-card .tsf-ic{width:100%;flex:none}
+.tsf-card .ctg-t i{font-style:normal;color:#8a8782;margin-inline-start:6px}
+.tsf-ov{position:fixed;inset:0;z-index:2147483000;background:#f2f1ef;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.tsf-ovh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:18px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:rgba(242,241,239,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #e4e1dc}
+.tsf-ovh b{flex:1;min-width:0;font-weight:400;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsf-ovh .ctg-dl{margin-top:0}
+.tsf-x{border:0;background:none;font-size:1.5rem;line-height:1;cursor:pointer;color:#111;padding:4px 6px}
+.tsf-ovp{max-width:920px;margin:0 auto;padding:18px 12px 70px}
+.tsf-ovp img{display:block;width:100%;height:auto;aspect-ratio:1240/1754;background:#fff;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+html.tsf-lock,html.tsf-lock body{overflow:hidden}
+</style>
+<script>
+/* v-tsf 2026-12-07: technical file of each piece, on the piece page and on the Download page */
+(function(){
+const TSF=[["sin-d","Sin","سین","Sa-Technical-File-Sin-Dining-Table.pdf",1556704,9,0,2,7,"c3e3e822"],["mim-d","Mim","میم","Sa-Technical-File-Mim-Dining-Table.pdf",1925844,11,0,2,9,"0bd24a5c"],["dosin","Dosin","دوسین","Sa-Technical-File-Dosin-Dining-Table.pdf",1813798,10,0,1,9,"b046e2f9"],["rar","Rar","رَر","Sa-Technical-File-Rar-Dining-Table.pdf",1217176,7,0,1,6,"1cdcf1c9"],["noghte-d","Noghte","نقطه","Sa-Technical-File-Noghte-Dining-Table.pdf",1790522,11,0,3,8,"66820d13"],["had","Had","حد","Sa-Technical-File-Had-Dining-Table.pdf",1189793,7,0,1,6,"596e4df4"],["kazh-desk","Kazh","کژ","Sa-Technical-File-Kazh-Desk.pdf",210484,2,0,2,0,"e37167a3"],["vav","Vav","واو","Sa-Technical-File-Vav-Desk.pdf",157894,1,0,1,0,"109cd9b6"],["hich","Hich","هیچ","Sa-Technical-File-Hich-Desk.pdf",147322,1,0,1,0,"db7419c9"],["noghte-s","Noghte","نقطه","Sa-Technical-File-Noghte-Side-Table.pdf",353712,3,0,3,0,"6e7b8e49"],["de","De","دِ","Sa-Technical-File-De-Side-Table.pdf",116589,1,0,1,0,"e756ff99"],["nun","Nun","نون","Sa-Technical-File-Nun-Side-Table.pdf",112761,1,0,1,0,"28caeb94"],["kazh-s","Kazh","کژ","Sa-Technical-File-Kazh-Side-Table.pdf",210484,2,0,2,0,"da1c201c"],["saad","Saad","صاد","Sa-Technical-File-Saad-Coffee-Table.pdf",155247,1,0,1,0,"5fb9ed70"],["shedat","Shedat","شدت","Sa-Technical-File-Shedat-Coffee-Table.pdf",124385,1,0,1,0,"fe649111"],["mim-c","Mim","میم","Sa-Technical-File-Mim-Coffee-Table.pdf",430831,3,0,2,1,"fcc90b40"],["sin-c","Sin","سین","Sa-Technical-File-Sin-Coffee-Table.pdf",436372,3,0,2,1,"f7978677"],["mad","Mad","مَد","Sa-Technical-File-Mad-Coffee-Table.pdf",118073,1,0,1,0,"fb040264"],["noghte-c","Noghte","نقطه","Sa-Technical-File-Noghte-Coffee-Table.pdf",353712,3,0,3,0,"173a989e"],["miyan","Miyan","میان","Sa-Technical-File-Miyan-Coffee-Table.pdf",138541,1,0,1,0,"8ec26206"],["varaa","Varaa","وَرا","Sa-Technical-File-Varaa-Console.pdf",129781,1,0,1,0,"5409a8ec"],["raf","Raf","رَف","Sa-Technical-File-Raf-Console.pdf",121597,1,0,1,0,"3acf4286"],["har","Har","هَر","Sa-Technical-File-Har-Mirror-Stand.pdf",121600,1,0,1,0,"fa1f0511"],["aa","Ā","آ","Sa-Technical-File-Aa-Standing-Lamp.pdf",112962,1,0,1,0,"50bfb4e2"],["taar","Taar","تار","Sa-Technical-File-Taar-Standing-Lamp.pdf",132926,1,0,1,0,"67cc3a35"],["far","Far","فَر","Sa-Technical-File-Far-Standing-Lamp.pdf",104464,1,0,1,0,"6941d020"],["hoor","Hoor","هور","Sa-Technical-File-Hoor-Standing-Lamp.pdf",113889,1,0,1,0,"770a290f"],["herva","Herva","هِروا","Sa-Technical-File-Herva-Standing-Lamp.pdf",122970,1,0,1,0,"1730c04a"],["mah","Mah","ماه","Sa-Technical-File-Mah-Standing-Lamp.pdf",104671,1,0,1,0,"df71007d"],["meh","Meh","مِه","Sa-Technical-File-Meh-Lounge.pdf",101289,1,0,1,0,"bebdb5cc"],["vasl","Vasl","وصل","Sa-Technical-File-Vasl-Lounge.pdf",121549,1,0,1,0,"a163d39a"],["par","Par","پَر","Sa-Technical-File-Par-Lounge.pdf",106431,1,0,1,0,"c29a47a4"],["rokh","Rokh","رُخ","Sa-Technical-File-Rokh-Lounge.pdf",107505,1,0,1,0,"683c3594"],["be","Be","بِ","Sa-Technical-File-Be-Bench.pdf",109296,1,0,1,0,"1dbba4fc"],["pe","Pe","پِ","Sa-Technical-File-Pe-Bench.pdf",107960,1,0,1,0,"b067f310"],["te","Te","تِ","Sa-Technical-File-Te-Bench.pdf",105978,1,0,1,0,"02b7f113"],["niki","Niki","نیکی","Sa-Technical-File-Niki-Bench.pdf",96141,1,1,0,0,"49008224"],["dad","Dad","دَد","Sa-Technical-File-Dad-Bench.pdf",102038,1,0,1,0,"eaaea3ce"],["sad","Sad","صد","Sa-Technical-File-Sad-Bench.pdf",125977,1,0,1,0,"c3b70f96"],["fe","Fe","فِ","Sa-Technical-File-Fe-Bench.pdf",117891,1,0,1,0,"2ad4e7f2"],["ha","Ha","ها","Sa-Technical-File-Ha-Chair.pdf",107736,1,0,1,0,"ec881dc6"],["tan","Tan","تَن","Sa-Technical-File-Tan-Chair.pdf",107174,1,0,1,0,"ba07f421"],["ney","Ney","نِی","Sa-Technical-File-Ney-Chair.pdf",94226,1,0,1,0,"fc84eb20"],["ye","Ye","ی","Sa-Technical-File-Ye-Armchair.pdf",117145,1,0,1,0,"5547a91f"],["ain","Ain","عین","Sa-Technical-File-Ain-Armchair.pdf",120077,1,0,1,0,"b5aa4639"],["ta","Ta","طا","Sa-Technical-File-Ta-Armchair.pdf",122482,1,0,1,0,"30a4aa23"],["saken","Saken","ساکن","Sa-Technical-File-Saken-Armchair.pdf",109667,1,0,1,0,"444f48fa"],["ke","Ke","کِه","Sa-Technical-File-Ke-Armchair.pdf",109266,1,0,1,0,"eb2fa4e6"],["kaaf","Kaaf","کاف","Sa-Technical-File-Kaaf-Armchair.pdf",109720,1,0,1,0,"176006e7"],["sahn","Sahn","صحن","Sa-Technical-File-Sahn-Armchair.pdf",108853,1,0,1,0,"7931a8c4"],["re-a","Re","رِ","Sa-Technical-File-Re-Armchair.pdf",654357,4,0,2,2,"0accf620"],["re-s","Re","رِ","Sa-Technical-File-Re-Sofa.pdf",654422,4,0,2,2,"a0219b7c"],["lam","Lam","لم","Sa-Technical-File-Lam-Sofa.pdf",135682,1,1,0,0,"02cb51b3"],["lams","Lams","لمس","Sa-Technical-File-Lams-Sofa.pdf",150620,1,1,0,0,"1e18a4d5"],["barto","Barto","بارتو","Sa-Technical-File-Barto-Piano.pdf",140620,1,0,1,0,"2c600f1d"],["seda","Seda","صدا","Sa-Technical-File-Seda-Piano.pdf",141298,1,0,1,0,"7b804a9a"],["vespid","Vespid","وسپید","Sa-Technical-File-Vespid-Piano.pdf",134059,1,0,1,0,"76e4d3ab"],["oham","Oham","اوهام","Sa-Technical-File-Oham-Piano.pdf",138955,1,0,1,0,"4ca839ab"]], TSDATE="2026-12-07";
+const TXS={
+ en:{h:"Technical file",hs:"Technical files",lead:"One PDF for each piece: plan and elevation drawings with dimensions from the Technical Book and, for the tables and the Re pieces, layouts from the Seating Guide.",view:"View",dl:"Download PDF",pg:"pages",p1:"page",s:"Technical sheet",tb:"Technical Book",sg:"Seating Guide",upd:"Updated",close:"Close"},
+ fa:{h:"فایل فنی",hs:"فایل‌های فنی قطعه‌ها",lead:"برای هر قطعه یک PDF: نقشه‌های پلان و نما با ابعاد از تکنیکال بوک و برای میزها و قطعه‌های رِ، چیدمان‌ها از راهنمای نشیمن.",view:"مشاهده",dl:"دانلود PDF",pg:"صفحه",p1:"صفحه",s:"تکنیکال شیت",tb:"تکنیکال بوک",sg:"راهنمای نشیمن",upd:"به‌روزرسانی",close:"بستن"},
+ es:{h:"Ficha técnica",hs:"Fichas técnicas",lead:"Un PDF por pieza: planos y alzados con medidas del Technical Book y, para las mesas y las piezas Re, distribuciones de la Seating Guide.",view:"Ver",dl:"Descargar PDF",pg:"páginas",p1:"página",s:"Ficha técnica",tb:"Technical Book",sg:"Seating Guide",upd:"Actualizado",close:"Cerrar"},
+ it:{h:"Scheda tecnica",hs:"Schede tecniche",lead:"Un PDF per ogni pezzo: piante e prospetti quotati dal Technical Book e, per i tavoli e i pezzi Re, disposizioni dalla Seating Guide.",view:"Vedi",dl:"Scarica PDF",pg:"pagine",p1:"pagina",s:"Scheda tecnica",tb:"Technical Book",sg:"Seating Guide",upd:"Aggiornato",close:"Chiudi"},
+ fr:{h:"Fiche technique",hs:"Fiches techniques",lead:"Un PDF par pièce : plans et élévations cotés du Technical Book et, pour les tables et les pièces Re, implantations de la Seating Guide.",view:"Voir",dl:"Télécharger le PDF",pg:"pages",p1:"page",s:"Fiche technique",tb:"Technical Book",sg:"Seating Guide",upd:"Mis à jour",close:"Fermer"},
+ de:{h:"Technisches Datenblatt",hs:"Technische Datenblätter",lead:"Ein PDF pro Stück: bemaßte Grundrisse und Ansichten aus dem Technical Book und, für die Tische und die Re-Stücke, Anordnungen aus dem Seating Guide.",view:"Ansehen",dl:"PDF herunterladen",pg:"Seiten",p1:"Seite",s:"Datenblatt",tb:"Technical Book",sg:"Seating Guide",upd:"Aktualisiert",close:"Schließen"},
+ zh:{h:"技术文件",hs:"作品技术文件",lead:"每件作品一份 PDF：来自 Technical Book 的带尺寸平面图与立面图；餐桌与 Re 系列另附 Seating Guide 的布置。",view:"查看",dl:"下载 PDF",pg:"页",p1:"页",s:"技术单页",tb:"Technical Book",sg:"Seating Guide",upd:"更新",close:"关闭"},
+ ja:{h:"技術資料",hs:"作品ごとの技術資料",lead:"作品ごとに1つのPDF：Technical Book の寸法入り平面図・立面図と、テーブルと Re には Seating Guide のレイアウトを収録。",view:"見る",dl:"PDFをダウンロード",pg:"ページ",p1:"ページ",s:"技術シート",tb:"Technical Book",sg:"Seating Guide",upd:"更新",close:"閉じる"},
+ ar:{h:"الملف التقني",hs:"الملفات التقنية للقطع",lead:"ملف PDF لكل قطعة: رسومات المسقط والواجهة بالأبعاد من Technical Book، ومع الطاولات وقطع Re توزيعات من Seating Guide.",view:"عرض",dl:"تنزيل PDF",pg:"صفحات",p1:"صفحة",s:"ورقة تقنية",tb:"Technical Book",sg:"Seating Guide",upd:"تحديث",close:"إغلاق"}};
+const LG=()=>(typeof L!=="undefined"&&L)||"en", X=()=>TXS[LG()]||TXS.en;
+const NN=v=>{try{return typeof n==="function"?n(v):String(v)}catch(_){return String(v)}};
+const E=s=>{try{return typeof esc==="function"?esc(s):String(s)}catch(_){return String(s)}};
+const BASE=(()=>{try{return typeof CATBASE==="string"?CATBASE:""}catch(_){return /(^|\.)sa-editions\.com$/.test(location.hostname)?"":"https://sa-editions.com"}})()+"/catalogues/technical/";
+const rec=id=>{const r=TSF.find(q=>q[0]===id);return r&&{id:r[0],n:r[1],fa:r[2],file:r[3],bytes:r[4],pages:r[5],s:r[6],tb:r[7],sg:r[8],v:r[9]}};
+const url=(f,k)=>BASE+f.id+"/"+k+"?v="+f.v, pdf=f=>url(f,f.file);
+const mb=b=>b>=1048576?NN((Math.round(b/104857.6)/10).toFixed(1))+" MB":NN(Math.max(1,Math.round(b/1024)))+" KB";
+const pp=k=>String(k).padStart(2,"0");
+const faName=f=>{try{return (typeof FAV!=="undefined"&&FAV[f.id])||f.fa}catch(_){return f.fa}};
+const pname=f=>{try{const x=typeof byId==="function"&&byId(f.id);return x?x.en:f.n}catch(_){return f.n}};
+const cname=f=>{try{const x=byId(f.id);return x?catName(catOf(x.cat)):""}catch(_){return ""}};
+const pages=(f,T)=>`${NN(f.pages)} ${f.pages===1?T.p1:T.pg}`;
+const cont=(f,T)=>[f.s?T.s:"",f.tb?T.tb+(f.tb>1?" ×"+NN(f.tb):""):"",f.sg?T.sg+(f.sg>1?" ×"+NN(f.sg):""):""].filter(Boolean).join(" · ");
+const dlA=(f,T)=>`<a class="ctg-dl" href="${pdf(f)}" target="_blank" rel="noopener" download="${f.file}"><span>${T.dl}</span><i aria-hidden="true">↓</i></a>`;
+function viewer(f,at){const T=X();const o=document.createElement("div");o.className="tsf-ov";o.setAttribute("role","dialog");o.setAttribute("aria-label",T.h+" "+pname(f));
+  o.innerHTML=`<div class="tsf-ovh"><b>${E(pname(f))} · ${T.h} · ${pages(f,T)}</b>${dlA(f,T)}<button type="button" class="tsf-x" aria-label="${T.close}">✕</button></div><div class="tsf-ovp">${Array.from({length:f.pages},(_,k)=>`<img src="${url(f,"p"+pp(k+1)+".jpg")}" alt="${E(pname(f))} ${NN(k+1)}" ${k>1?'loading="lazy"':""} data-k="${k}">`).join("")}</div>`;
+  const close=()=>{o.remove();document.documentElement.classList.remove("tsf-lock");removeEventListener("keydown",key)}, key=e=>{if(e.key==="Escape")close()};
+  o.querySelector(".tsf-x").onclick=close;addEventListener("keydown",key);document.body.appendChild(o);document.documentElement.classList.add("tsf-lock");
+  if(at){const im=o.querySelector(`img[data-k="${at}"]`);if(im)requestAnimationFrame(()=>{o.scrollTop=im.offsetTop-70})}}
+function pieceBlock(id){const f=rec(id); if(!f) return; const spec=view.querySelector("article.piece .info dl.spec"); if(!spec||view.querySelector(".tsf")) return; const T=X();
+  const s=document.createElement("section");s.className="tsf";
+  s.innerHTML=`<h3 class="tsf-h">${T.h}</h3><div class="tsf-row"><button type="button" class="tsf-ic" data-k="0" aria-label="${T.view}"><img src="${url(f,"icon.jpg")}" alt="" loading="lazy"></button><div class="tsf-meta"><b dir="ltr">${f.file}</b><small>PDF · A4 · ${pages(f,T)} · <bdi>${mb(f.bytes)}</bdi></small><small>${cont(f,T)}</small><small>${T.upd} <bdi dir="ltr">${NN(TSDATE)}</bdi></small></div></div>
+   ${f.pages>1?`<div class="tsf-strip">${Array.from({length:f.pages},(_,k)=>`<button type="button" data-k="${k}" aria-label="${NN(k+1)}"><img src="${url(f,"t"+pp(k+1)+".jpg")}" alt="" loading="lazy"><i>${NN(k+1)}</i></button>`).join("")}</div>`:""}
+   <div class="tsf-act"><button type="button" class="ctg-dl tsf-v" data-k="0"><span>${T.view}</span><i aria-hidden="true">${(()=>{try{return RTL[LG()]?"←":"→"}catch(_){return "→"}})()}</i></button>${dlA(f,T)}</div>`;
+  s.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>viewer(f,+b.dataset.k));
+  spec.insertAdjacentElement("afterend",s);}
+function dlBlock(){const m=view.querySelector("main.ctgpage"); if(!m||m.querySelector(".tsf-all")) return; const T=X();
+  const s=document.createElement("section");s.className="tsf-all";s.id="technical-files";
+  s.innerHTML=`<h2 class="tsf-H">${T.hs}</h2><p class="tsf-lead">${T.lead}</p><div class="tsf-grid">${TSF.map(r=>{const f=rec(r[0]);return `<article class="tsf-card"><button type="button" class="tsf-ic" data-id="${f.id}" aria-label="${T.view} ${E(pname(f))}"><img src="${url(f,"icon.jpg")}" alt="" loading="lazy"></button>
+     <h3 class="ctg-t">${E(pname(f))}<i>${faName(f)}</i></h3><p class="ctg-m">${[cname(f),pages(f,T),`<bdi>PDF ${mb(f.bytes)}</bdi>`].filter(Boolean).join(" · ")}</p><p class="ctg-m">${cont(f,T)}</p><p class="ctg-m" dir="ltr">${f.file}</p>${dlA(f,T)}</article>`}).join("")}</div>`;
+  s.querySelectorAll(".tsf-ic").forEach(b=>b.onclick=()=>viewer(rec(b.dataset.id),0));
+  m.appendChild(s);}
+function run(){try{const h=location.hash.replace(/^#\/?/,"").split("/");
+  if(h[0]==="p"&&h[1]) pieceBlock(h[1]); else if(h[0]==="download"||h[0]==="catalogues") dlBlock();}catch(_){}}
+const v=document.getElementById("view"); if(v&&window.MutationObserver) new MutationObserver(()=>setTimeout(run,30)).observe(v,{childList:true});
+addEventListener("hashchange",()=>setTimeout(run,60)); setTimeout(run,300); setTimeout(run,1500);
+window.SA_TSF={rec,viewer,list:TSF};
+})();
+</script>
 </body>
 </html>
