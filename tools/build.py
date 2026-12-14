@@ -170,7 +170,8 @@ def main(app_html, photos, films):
     s = seo_pages(s)
     # tab icons as real files: Safari ignores data: icons and falls back to a letter in a circle
     brand = os.path.join(STATE, "brand")
-    for n, out in (("favicon.ico", "favicon.ico"), ("favicon-32.png", "favicon-32.png"), ("favicon-512.png", "favicon-512.png"), ("sa-apple180.png", "apple-touch-icon.png")):
+    for n, out in (("favicon.ico", "favicon.ico"), ("favicon-32.png", "favicon-32.png"), ("favicon-512.png", "favicon-512.png"), ("sa-apple180.png", "apple-touch-icon.png"),
+                   ("googleef38dd41548a3d4c.html", "googleef38dd41548a3d4c.html")):  # Google Search Console ownership file
         shutil.copy(os.path.join(brand, n), os.path.join(OUT, out))
     s = re.sub(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', "", s)
     s = s.replace("</head>", '<link rel="icon" href="/favicon.ico?v=4" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png?v=4"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4"></head>', 1)
