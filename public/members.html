@@ -6053,6 +6053,30 @@ body.a3 main.jp.jpdkh .jphead{background:var(--jpt,#1c1d1f)!important;width:100v
 body.a3 main.jp.jpdkh .jpkick,body.a3 main.jp.jpdkh .jpby{color:#8f8f8b!important}
 body.a3 main.jp.jpdkh .jpnum{color:#d8d8d3!important}
 body.a3 main.lovep .lphotos img.lsq{width:min(720px,100%)!important;margin:40px auto!important}
+/* Love Seat pages: photos never upscaled past their own size; close-ups sit as soft-edged details */
+body.a3 main.lovep .lhero img,body.a3 main.lovep .lphotos img{max-width:1200px!important;margin-left:auto!important;margin-right:auto!important}
+body.a3 main.lovep .lphotos img.lclose,body.a3 main.lovep .lhero img.lclose{width:min(900px,92vw)!important;margin:56px auto!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+/* Love Seat piece page (dark) */
+body.a3 main.lovejp{max-width:none!important;padding:0 0 70px!important;text-align:center}
+body.a3 main.lovejp .jpback a{color:#8f8f8b!important;border-color:#4a4a47}
+body.a3 main.lovejp .jphero{max-width:1100px}
+body.a3 main.lovejp .jphero img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+body.a3 main.lovejp .jpkick,body.a3 main.lovejp .jpby{color:#8f8f8b!important}
+body.a3 main.lovejp .jpname{font-size:clamp(44px,6vw,84px)!important;letter-spacing:.2em!important;text-transform:uppercase;color:#d8d8d3!important;padding-left:.2em}
+body.a3 main.lovejp .lpx{margin:72px auto 0;max-width:1200px;padding:0 24px}
+body.a3 main.lovejp .lpx img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+body.a3 main.lovejp .lpx.lclose{max-width:900px}
+body.a3 main.lovejp .lpx.lclose img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+body.a3 main.lovejp .lpx.lsq{max-width:720px}
+body.a3 main.lovejp .jptail{margin-top:80px}
+body.a3 main.lovejp .jpspec{border-color:#2a2a28;text-align:left}
+body.a3 main.lovejp .jpspec div{border-color:#2a2a28}
+body.a3 main.lovejp .jpspec dt{color:#7a7a77}
+body.a3 main.lovejp .jpspec dd{color:#d8d8d3}
+body.a3 main.lovejp .jpnav a{color:#a3a39e!important}
+body.a3 main.lovejp .jpnav a:hover{color:#fff!important}
+body.a3 main.lovejp .jphero{max-width:none;display:flex;justify-content:center}
+body.a3 main.lovejp .jphero img{width:auto!important;max-width:min(860px,92vw);max-height:68vh}
 </style>
 <script>
 (function(){
@@ -6094,6 +6118,20 @@ body.a3 main.lovep .lphotos img.lsq{width:min(720px,100%)!important;margin:40px 
     const ft=document.getElementById("foot");
     if(ft&&!ft.querySelector(".pcfoot"))ft.insertAdjacentHTML("beforeend",'<div class="pcfoot" dir="ltr"><span>© 2026 Alireza Emtiaz &amp; Saqar Khakdan</span><a href="https://sa-editions.com/">sa-editions.com</a></div>');
     document.body.classList.toggle("ffbg",!!document.querySelector("#view main.ff"));
+    /* Love Seat piece pages: same presentation as the Future Fossils piece pages */
+    {const lp=document.querySelector("#view main.lovep"),m=location.hash.match(/^#\/love\/(\d+)/);
+     if(lp&&m&&!lp.classList.contains("jp")&&typeof LS!=="undefined"){const n=+m[1],x=LS[n];if(x){
+       const fa=(typeof L!=="undefined"&&L==="fa"),up=t=>t?t.charAt(0).toUpperCase()+t.slice(1):"";
+       const ORD=[1,0].concat(LS.map((_,i)=>i).filter(i=>i>1)),p=ORD.indexOf(n),pv=p>0?ORD[p-1]:null,nx=p<ORD.length-1?ORD[p+1]:null;
+       const LCL=["ls016","ls017","ls018","ls021","ls022","ls024","ls028","ls030","ls032","ls034","ls039","ls043","ls048","ls055","ls084","ls100","ls101"];
+       const SUB={ls013:"members/i/ls013c.99e5eab7db.webp"};
+       const HERO={"13":"members/i/lsc13.b8706d0c63.webp","16":"members/i/lsc16.9210a4f740.webp","12":"members/i/lsc12.478f1daf59.webp","7":"members/i/lsc7.5f056098d5.webp","15":"members/i/lsc15.57701b75af.webp","14":"members/i/lsc14.11591acbed.webp","4":"members/i/lsc4.1387b1548b.webp","2":"members/i/lsc2.f6287f05a2.webp","5":"members/i/lsc5.22894daaaa.webp","9":"members/i/lsc9.0d89f90ce6.webp","0":"members/i/lsc0.cd7a70df22.webp","3":"members/i/lsc3.ced688258d.webp","8":"members/i/lsc8.c3f0e06867.webp","11":"members/i/lsc11.a2bb12aba5.webp","17":"members/i/lsc17.0f432801dd.webp","6":"members/i/lsc6.431eee761f.webp","10":"members/i/lsc10.fa9c38b9d6.webp","1":"members/i/lsc1.b3f5d6a809.webp"};
+       const fig=k=>`<figure class="lpx${LCL.includes(k)?" lclose":""}${SUB[k]?" lsq":""}"><img src="${SUB[k]||IMG[k]}" alt="" loading="lazy"></figure>`;
+       const nm=k=>up((LS[k]||{}).name||"");
+       lp.className="page jewel sculpt lovep jp lovejp";
+       lp.innerHTML=`<p class="jpback"><a href="#/sculpture">\u2190 ${fa?"لاوسیت":"Love Collection"}</a></p><figure class="jphero"><img src="${HERO[n]||IMG[x.imgs[0]]}" alt="Love Seat ${up(x.name)}"></figure><header class="jphead"><p class="jpkick">Love Seat</p><h1 class="jpnum jpname">${up(x.name)}</h1><p class="jpby">Alireza Emtiaz &amp; Saqar Khakdan</p></header>${x.imgs.slice(1).map(fig).join("")}<div class="jptail"><dl class="jpspec"><div><dt>${fa?"مجموعه":"Collection"}</dt><dd>Love Collection</dd></div><div><dt>${fa?"هنرمندان":"Artists"}</dt><dd dir="ltr">Alireza Emtiaz &amp; Saqar Khakdan</dd></div>${x.dims?`<div><dt>${fa?"ابعاد":"Dimensions"}</dt><dd dir="ltr">${x.dims} cm</dd></div>`:""}<div><dt>${fa?"نسخه":"Edition"}</dt><dd>${fa?"تک‌نسخه":"One of a kind"}</dd></div></dl><nav class="jpnav">${pv!==null?`<a href="#/love/${pv}">\u2190 ${nm(pv)}</a>`:"<span></span>"}<a href="#/sculpture">${fa?"همهٔ آثار":"All works"}</a>${nx!==null?`<a href="#/love/${nx}">${nm(nx)} \u2192</a>`:"<span></span>"}</nav></div>`;
+       scrollTo(0,0)}}}
+    {const LCL=["ls016", "ls017", "ls018", "ls021", "ls022", "ls024", "ls028", "ls030", "ls032", "ls034", "ls039", "ls043", "ls048", "ls055", "ls084", "ls100", "ls101"];document.querySelectorAll("main.lovep .lhero img,main.lovep .lphotos img").forEach(im=>{const k=((im.getAttribute("src")||"").split("/").pop()||"").split(".")[0];if(LCL.includes(k))im.classList.add("lclose")})}
     document.querySelectorAll("main.lovep .lphotos img").forEach(im=>{if(/\/ls013\.b3da80dd59\./.test(im.getAttribute("src")||"")){im.src="members/i/ls013c.99e5eab7db.webp";im.classList.add("lsq")}});
     if(!document.querySelector("#view main.jp")&&!/^#\/jewellery\/\d/.test(location.hash))document.body.classList.remove("jpdkb","jplb");
     /* Future Fossils: each piece opens its own page (no slideshow) */
