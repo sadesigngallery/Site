@@ -6134,26 +6134,12 @@ body.a3 main.jp .jpband.jpx img{width:100vw!important;max-width:none!important;h
 body.a3 main.jp.jpdk:not(.jpdkh) .jptail{margin-top:0}
 /* sub-site menu: slightly transparent */
 body.a3 #ov.menu{background:rgba(0,0,0,.72)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-/* Love Seat piece page: one fixed screen, no scrolling */
-body.a3.pcfix footer{display:none!important}
-body.a3 main.lovejp{height:var(--pch,calc(100svh - 120px))!important;min-height:0!important;padding:0 0 14px!important;display:flex!important;flex-direction:column;overflow:hidden}
-body.a3 main.lovejp .jpback{margin:0;flex:none}
-body.a3 main.lovejp .pccar{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:10px}
-body.a3 main.lovejp .pctrack{flex:1 1 auto;min-height:0;height:100%}
-body.a3 main.lovejp .pcs{height:100%!important}
-body.a3 main.lovejp .pcs img,body.a3 main.lovejp .pcs.lclose img,body.a3 main.lovejp .pcs.lsq img{width:auto!important;height:auto!important;max-width:100vw!important;max-height:100%!important;object-fit:contain}
-body.a3 main.lovejp .pcdots{flex:none;margin:10px 0 0}
-body.a3 main.lovejp .jphead{flex:none;margin:12px auto 0}
-body.a3 main.lovejp .jpkick{font-size:9px}
-body.a3 main.lovejp .jpname{font-size:clamp(26px,3.6vw,46px)!important;margin-top:4px}
-body.a3 main.lovejp .jpby{margin-top:6px;font-size:10px}
-body.a3 main.lovejp .jptail{flex:none;margin-top:12px!important;padding:0!important}
-body.a3 main.lovejp .jpspec{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;max-width:900px;margin:0 auto!important;border:0!important;padding:0 16px}
-body.a3 main.lovejp .jpspec div{display:flex;gap:8px;padding:0!important;border:0!important;font-size:11px}
-body.a3 main.lovejp .jpspec dt{width:auto}
-body.a3 main.lovejp .jpspec div:nth-child(1),body.a3 main.lovejp .jpspec div:nth-child(2){display:none}
-body.a3 main.lovejp .jpnav{margin:12px auto 0}
-@media(max-width:760px){body.a3 main.lovejp .jphead{margin-top:8px}body.a3 main.lovejp .jpnav{margin-top:10px}}
+body.a3 main.lovejp .pccar{margin-top:18px}
+body.a3 main.jp .pctrack{overflow-y:hidden;align-items:flex-start!important;transition:height .9s cubic-bezier(.4,0,.2,1)}
+/* sub-site header bar: slightly transparent */
+body.a3 header.bar{background:rgba(0,0,0,.62)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body.a3.ffbg header.bar{background:rgba(214,215,219,.66)!important}
+body.a3.ffbg.jpdkb header.bar{background:rgba(214,215,219,.66)!important}
 </style>
 <script>
 (function(){
@@ -6204,12 +6190,13 @@ body.a3 main.lovejp .jpnav{margin:12px auto 0}
        const ORD=[16,14,1,0].concat(LS.map((_,i)=>i).filter(i=>i>1&&i!==16&&i!==14)),p=ORD.indexOf(n),pv=p>0?ORD[p-1]:null,nx=p<ORD.length-1?ORD[p+1]:null;
        const LCL=["ls016","ls017","ls018","ls021","ls022","ls024","ls028","ls030","ls032","ls034","ls039","ls043","ls048","ls055","ls084","ls100","ls101"];
        const SUB={ls013:"members/i/ls013w.c607ee5e47.webp"};
+       const VC={"ls009":"members/i/ls009v.b28dc2834d.webp","ls011":"members/i/ls011v.18cef0733d.webp","ls014":"members/i/ls014v.0e62d2f83e.webp","ls013":"members/i/ls013v.658252b668.webp","ls023":"members/i/ls023v.34b3c336ff.webp","ls020":"members/i/ls020v.7aeae4fd72.webp","ls029":"members/i/ls029v.86112e0a70.webp","ls027":"members/i/ls027v.dfa9f928d1.webp","ls031":"members/i/ls031v.e7b4c805c0.webp","ls035":"members/i/ls035v.cec97ad061.webp","ls040":"members/i/ls040v.2b1797c494.webp","ls046":"members/i/ls046v.de5976d55c.webp","ls044":"members/i/ls044v.03f65aa814.webp","ls056":"members/i/ls056v.bd688331c9.webp","ls067":"members/i/ls067v.c66479c62e.webp","ls072":"members/i/ls072v.f6ea1c07a1.webp","ls070":"members/i/ls070v.c4ed5ff571.webp","ls071":"members/i/ls071v.39fd8e761f.webp","ls089":"members/i/ls089v.a286f5c570.webp","ls088":"members/i/ls088v.0c0b1cbc7e.webp","ls092":"members/i/ls092v.8a93c19541.webp","ls099":"members/i/ls099v.732974daac.webp","ls098":"members/i/ls098v.0977c1ddda.webp"};
        const HERO={"13":"members/i/lsc13.b8706d0c63.webp","16":"members/i/lsc16.9210a4f740.webp","12":"members/i/lsc12.478f1daf59.webp","7":"members/i/lsc7.5f056098d5.webp","15":"members/i/lsc15.57701b75af.webp","14":"members/i/lsc14.11591acbed.webp","4":"members/i/lsc4.159bfb7d42.webp","2":"members/i/lsc2.aec74de286.webp","5":"members/i/lsc5.22894daaaa.webp","9":"members/i/lsc9.0d89f90ce6.webp","0":"members/i/lsc0.cd7a70df22.webp","3":"members/i/lsc3.c9044569cc.webp","8":"members/i/lsc8.419c468bba.webp","11":"members/i/lsc11.a2bb12aba5.webp","17":"members/i/lsc17.0f432801dd.webp","6":"members/i/lsc6.431eee761f.webp","10":"members/i/lsc10.fa9c38b9d6.webp","1":"members/i/lsc1.b3f5d6a809.webp"};
        const fig=k=>`<figure class="lpx${LCL.includes(k)?" lclose":""}${SUB[k]?" lsq":""}"><img src="${SUB[k]||IMG[k]}" alt="" loading="lazy"></figure>`;
        const nm=k=>up((LS[k]||{}).name||"");
        const LCOL={"0":"#5e88bb","1":"#e4e2e8","2":"#989c7c","3":"#ffa51a","4":"#d84d41","5":"#988581","6":"#9b898c","7":"#948594","8":"#c57f53","9":"#7789a1","10":"#907f9a","11":"#e0cfbd","12":"#ac6d84","13":"#b26768","14":"#9c8a7d","15":"#ff1a42","16":"#b4777d","17":"#b06870"};
        lp.className="page jewel sculpt lovep jp lovejp";
-       lp.innerHTML=`<p class="jpback"><a href="#/sculpture">\u2190 ${fa?"لاوسیت":"Love Collection"}</a></p>${pcCar([{src:IMG[x.imgs[0]]}].concat(x.imgs.slice(1).map(k=>({src:SUB[k]||IMG[k],cls:(LCL.includes(k)?"lclose":"")+(SUB[k]?" lsq":"")}))))}<header class="jphead"><p class="jpkick">Love Seat</p><h1 class="jpnum jpname">${up(x.name)}</h1><p class="jpby">Alireza Emtiaz &amp; Saqar Khakdan</p></header><div class="jptail"><dl class="jpspec"><div><dt>${fa?"مجموعه":"Collection"}</dt><dd>Love Collection</dd></div><div><dt>${fa?"هنرمندان":"Artists"}</dt><dd dir="ltr">Alireza Emtiaz &amp; Saqar Khakdan</dd></div>${x.dims?`<div><dt>${fa?"ابعاد":"Dimensions"}</dt><dd dir="ltr">${x.dims} cm</dd></div>`:""}<div><dt>${fa?"نسخه":"Edition"}</dt><dd>${fa?"تک‌نسخه":"One of a kind"}</dd></div></dl><nav class="jpnav">${pv!==null?`<a href="#/love/${pv}" style="color:${LCOL[pv]}!important">\u2190 ${nm(pv)}</a>`:"<span></span>"}<a href="#/sculpture">${fa?"همهٔ آثار":"All works"}</a>${nx!==null?`<a href="#/love/${nx}" style="color:${LCOL[nx]}!important">${nm(nx)} \u2192</a>`:"<span></span>"}</nav></div>`;
+       lp.innerHTML=`<p class="jpback"><a href="#/sculpture">\u2190 ${fa?"لاوسیت":"Love Collection"}</a></p>${pcCar([{src:VC[x.imgs[0]]||IMG[x.imgs[0]]}].concat(x.imgs.slice(1).map(k=>({src:SUB[k]||VC[k]||IMG[k],cls:(LCL.includes(k)?"lclose":"")+(SUB[k]?" lsq":"")}))))}<header class="jphead"><p class="jpkick">Love Seat</p><h1 class="jpnum jpname">${up(x.name)}</h1><p class="jpby">Alireza Emtiaz &amp; Saqar Khakdan</p></header><div class="jptail"><dl class="jpspec"><div><dt>${fa?"مجموعه":"Collection"}</dt><dd>Love Collection</dd></div><div><dt>${fa?"هنرمندان":"Artists"}</dt><dd dir="ltr">Alireza Emtiaz &amp; Saqar Khakdan</dd></div>${x.dims?`<div><dt>${fa?"ابعاد":"Dimensions"}</dt><dd dir="ltr">${x.dims} cm</dd></div>`:""}<div><dt>${fa?"نسخه":"Edition"}</dt><dd>${fa?"تک‌نسخه":"One of a kind"}</dd></div></dl><nav class="jpnav">${pv!==null?`<a href="#/love/${pv}" style="color:${LCOL[pv]}!important">\u2190 ${nm(pv)}</a>`:"<span></span>"}<a href="#/sculpture">${fa?"همهٔ آثار":"All works"}</a>${nx!==null?`<a href="#/love/${nx}" style="color:${LCOL[nx]}!important">${nm(nx)} \u2192</a>`:"<span></span>"}</nav></div>`;
        scrollTo(0,0)}}}
     {const LCL=["ls016", "ls017", "ls018", "ls021", "ls022", "ls024", "ls028", "ls030", "ls032", "ls034", "ls039", "ls043", "ls048", "ls055", "ls084", "ls100", "ls101"];document.querySelectorAll("main.lovep .lhero img,main.lovep .lphotos img").forEach(im=>{const k=((im.getAttribute("src")||"").split("/").pop()||"").split(".")[0];if(LCL.includes(k))im.classList.add("lclose")})}
     document.querySelectorAll("main.lovep .lphotos img").forEach(im=>{if(/\/ls013\.b3da80dd59\./.test(im.getAttribute("src")||"")){im.src="members/i/ls013c.99e5eab7db.webp";im.classList.add("lsq")}});
@@ -6230,15 +6217,16 @@ body.a3 main.lovejp .jpnav{margin:12px auto 0}
     document.querySelectorAll(".jsg").forEach(a=>{const m=(a.querySelector("img")||{}).getAttribute?.("src")||"";if(/\/jn2\./.test(m))a.classList.add("jdark","jd2");if(/\/jn3\./.test(m))a.classList.add("jdark","jd3")});
     document.querySelectorAll(".jsg").forEach((a,i)=>{if(a.querySelector(".lcap"))return;a.insertAdjacentHTML("beforeend",`<span class="lcap"><b>Future Fossils · ${String(i+1).padStart(2,"0")}</b><i>${(typeof L!=="undefined"&&L==="fa")?"تیراژ ۹ نسخه":"Edition of 9"}</i></span>`)});
   }
-  const pcFix=()=>{const lj=document.querySelector("#view main.lovejp");document.body.classList.toggle("pcfix",!!lj);if(lj){const t=lj.getBoundingClientRect().top+scrollY;lj.style.setProperty("--pch",(innerHeight-t)+"px")}};
-  addEventListener("resize",pcFix);
-  const v=document.getElementById("view");if(v)new MutationObserver(()=>{deco();pcFix()}).observe(v,{childList:true,subtree:false});deco();pcFix();
+  const v=document.getElementById("view");if(v)new MutationObserver(deco).observe(v,{childList:true,subtree:false});deco();
   /* piece pages: photos in a sideways slider; a tap moves to the next photo (the last one stays) */
   setInterval(()=>{document.querySelectorAll(".pccar:not(.pcused) .pctrack").forEach(tr=>{if(tr.children.length<2||tr.scrollLeft>2||document.hidden)return;const r=tr.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;pcGlide(tr,Math.min(90,tr.clientWidth*.08),700);setTimeout(()=>{if(!tr.parentElement.classList.contains("pcused"))pcGlide(tr,0,700)},900)})},4200);
   document.addEventListener("touchstart",e=>{const c=e.target.closest&&e.target.closest(".pccar");if(c)c.classList.add("pcused")},{passive:true});
+  window.pcH=tr=>{const i=Math.round(tr.scrollLeft/tr.clientWidth),sl=tr.children[i],im=sl&&sl.querySelector("img");if(im&&im.naturalWidth){const h=Math.round(tr.clientWidth*im.naturalHeight/im.naturalWidth);if(Math.abs((parseFloat(tr.style.height)||0)-h)>2)tr.style.height=h+"px"}};
+  document.addEventListener("load",e=>{const t=e.target;if(t.tagName==="IMG"&&t.closest(".pctrack"))pcH(t.closest(".pctrack"))},true);
+  addEventListener("resize",()=>document.querySelectorAll(".pctrack").forEach(pcH));
   window.pcGlide=(tr,to,ms)=>{const from=tr.scrollLeft,t0=performance.now();ms=ms||1200;tr.style.scrollSnapType="none";tr._gl=(tr._gl||0)+1;const id=tr._gl;const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;const step=now=>{if(tr._gl!==id)return;const k=Math.min(1,(now-t0)/ms);tr.scrollLeft=from+(to-from)*ease(k);if(k<1)requestAnimationFrame(step);else tr.style.scrollSnapType=""};requestAnimationFrame(step)};
   document.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest(".pccar .pcs");if(!im)return;const tr=im.parentElement,all=[...tr.children],car=tr.parentElement;if(all.length<2)return;e.preventDefault();car.classList.add("pcused");const i=Math.round(tr.scrollLeft/tr.clientWidth);let d=+(car.dataset.dir||1);if(i>=all.length-1)d=-1;else if(i<=0)d=1;car.dataset.dir=d;pcGlide(tr,all[i+d].offsetLeft,1300)});
-  document.addEventListener("scroll",e=>{const tr=e.target;if(!tr.classList||!tr.classList.contains("pctrack"))return;const i=Math.round(tr.scrollLeft/tr.clientWidth);tr.parentElement.querySelectorAll(".pcdots i").forEach((d,k)=>d.classList.toggle("on",k===i));{const car=tr.parentElement,n=tr.children.length;let d=+(car.dataset.dir||1);if(i>=n-1)d=-1;else if(i<=0)d=1;car.dataset.dir=d;car.classList.toggle("pcrev",d<0)}const sl=tr.children[i];tr.parentElement.classList.toggle("ondark",!!(sl&&sl.style.background)||!!tr.closest(".lovejp"))},true);
+  document.addEventListener("scroll",e=>{const tr=e.target;if(!tr.classList||!tr.classList.contains("pctrack"))return;const i=Math.round(tr.scrollLeft/tr.clientWidth);tr.parentElement.querySelectorAll(".pcdots i").forEach((d,k)=>d.classList.toggle("on",k===i));pcH(tr);{const car=tr.parentElement,n=tr.children.length;let d=+(car.dataset.dir||1);if(i>=n-1)d=-1;else if(i<=0)d=1;car.dataset.dir=d;car.classList.toggle("pcrev",d<0)}const sl=tr.children[i];tr.parentElement.classList.toggle("ondark",!!(sl&&sl.style.background)||!!tr.closest(".lovejp"))},true);
   /* softer ink: the app paints header text pure white inline; tone it down */
   const soft=()=>{if(document.body.classList.contains("ffbg"))return;document.querySelectorAll(".bar [style*='255, 255, 255'],#left [style*='255, 255, 255'],.bar[style*='255, 255, 255']").forEach(e=>{if(/color:\s*rgb\(255, 255, 255\)/.test(e.getAttribute("style")||""))e.style.setProperty("color","#cfcfca","important")})};
   const hb=document.querySelector(".bar"),lf=document.getElementById("left");
