@@ -6052,6 +6052,7 @@ body.a3 main.jp.jpdkh .jpband.jpmain{margin-bottom:0}
 body.a3 main.jp.jpdkh .jphead{background:var(--jpt,#1c1d1f)!important;width:100vw;margin:0 0 0 calc(50% - 50vw);padding:44px 24px 0}
 body.a3 main.jp.jpdkh .jpkick,body.a3 main.jp.jpdkh .jpby{color:#8f8f8b!important}
 body.a3 main.jp.jpdkh .jpnum{color:#d8d8d3!important}
+body.a3 main.lovep .lphotos img.lsq{width:min(720px,100%)!important;margin:40px auto!important}
 </style>
 <script>
 (function(){
@@ -6093,6 +6094,7 @@ body.a3 main.jp.jpdkh .jpnum{color:#d8d8d3!important}
     const ft=document.getElementById("foot");
     if(ft&&!ft.querySelector(".pcfoot"))ft.insertAdjacentHTML("beforeend",'<div class="pcfoot" dir="ltr"><span>© 2026 Alireza Emtiaz &amp; Saqar Khakdan</span><a href="https://sa-editions.com/">sa-editions.com</a></div>');
     document.body.classList.toggle("ffbg",!!document.querySelector("#view main.ff"));
+    document.querySelectorAll("main.lovep .lphotos img").forEach(im=>{if(/\/ls013\.b3da80dd59\./.test(im.getAttribute("src")||"")){im.src="members/i/ls013c.99e5eab7db.webp";im.classList.add("lsq")}});
     if(!document.querySelector("#view main.jp")&&!/^#\/jewellery\/\d/.test(location.hash))document.body.classList.remove("jpdkb","jplb");
     /* Future Fossils: each piece opens its own page (no slideshow) */
     {const FFX={2:["jn2"]},DARK={jn3:"#1c1d1f",jn2:"linear-gradient(#0b0c10,#18181c)"};
