@@ -38,32 +38,35 @@ function loginPage(state) {
 :root{color-scheme:dark;--ink:#d8d8d3;--dim:#6f6f6b}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:"IBM Plex Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100%}
-.art{position:relative;display:flex;align-items:center;justify-content:center;padding:8vh 6vw;border-right:1px solid #141414;overflow:hidden}
-.art img{width:min(78%,520px);height:auto;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 90%,transparent);mask-composite:intersect;animation:in 2.4s ease-out both}
-.art figcaption{position:absolute;left:34px;bottom:30px;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:#4f4f4c;animation:in 2s 1s ease-out both}
-.side{position:relative;display:flex;flex-direction:column;justify-content:center;padding:10vh 7vw}
-.names{margin:0;font-weight:200;font-size:clamp(26px,3vw,44px);line-height:1.18;letter-spacing:.06em;color:var(--ink);animation:in 1.8s .3s ease-out both}
+.wrap{display:grid;grid-template-columns:58fr 42fr;min-height:100%}
+.art{position:relative;overflow:hidden;background:#000}
+.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.82);transform:scale(1.04);animation:art 3.4s ease-out both}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#000),linear-gradient(transparent 70%,rgba(0,0,0,.55));pointer-events:none}
+@keyframes art{from{opacity:0;transform:scale(1.1)}}
+.side{position:relative;display:flex;flex-direction:column;justify-content:center;padding:12vh 7vw 12vh 4vw}
+.names{margin:0;font-weight:200;font-size:clamp(28px,3.2vw,50px);line-height:1.12;letter-spacing:.04em;color:var(--ink);animation:in 2s .5s ease-out both}
 .names span{display:block}
-.names em{display:block;font-style:normal;font-size:.5em;color:var(--dim);margin:.35em 0}
-.kick{margin:34px 0 0;font-size:10px;letter-spacing:.46em;text-transform:uppercase;color:var(--dim);animation:in 1.8s .6s ease-out both}
-form{margin-top:58px;display:flex;align-items:center;width:min(300px,100%);border-bottom:1px solid #2c2c2a;transition:border-color .8s;animation:in 1.8s .9s ease-out both}
+.names em{display:block;font-style:normal;font-weight:200;font-size:.42em;color:var(--dim);margin:.5em 0 .45em .1em}
+.rule{width:44px;height:1px;background:#3a3a38;margin:40px 0 22px;animation:in 2s .8s ease-out both}
+.kick{margin:0;font-size:10px;letter-spacing:.46em;text-transform:uppercase;color:var(--dim);animation:in 2s .9s ease-out both}
+form{margin-top:64px;display:flex;align-items:center;width:min(290px,100%);border-bottom:1px solid #2c2c2a;transition:border-color .8s;animation:in 2s 1.2s ease-out both}
 form:focus-within{border-color:#8f8f8b}
 input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:300;letter-spacing:.3em;padding:11px 0;border:0;background:none;color:var(--ink);outline:none}
 input::placeholder{color:#4f4f4c;letter-spacing:.44em;text-transform:uppercase;font-size:9px}
 button{font:inherit;font-size:9px;letter-spacing:.4em;text-transform:uppercase;padding:11px 0 11px 16px;border:0;background:none;color:var(--dim);cursor:pointer;transition:color .5s}
 button:hover{color:var(--ink)}
 .m{margin:20px 0 0;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:#9a6a5e}
-.foot{position:absolute;right:34px;bottom:30px;font-size:9px;letter-spacing:.3em;color:#4f4f4c;text-decoration:none;transition:color .6s}
+.foot{position:absolute;left:4vw;bottom:30px;font-size:9px;letter-spacing:.3em;color:#3f3f3d;text-decoration:none;transition:color .6s}
 .foot:hover{color:var(--dim)}
-@keyframes in{from{opacity:0}}
-@media(max-width:760px){.wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}.art{border-right:0;border-bottom:1px solid #141414;padding:9vh 10vw 7vh}.art img{width:min(70%,340px)}.art figcaption{left:24px;bottom:18px}.side{padding:44px 28px 90px}.foot{right:auto;left:28px;bottom:28px}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:760px){.wrap{grid-template-columns:1fr;grid-template-rows:52vh 1fr}.art::after{background:linear-gradient(transparent 50%,#000)}.side{padding:8px 28px 96px}.foot{left:28px;bottom:28px}.rule{margin:28px 0 18px}form{margin-top:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div class="wrap">
-<figure class="art" style="margin:0"><img src="/pc/entry.webp" alt="Love Seat, White"><figcaption>Love Seat &middot; White</figcaption></figure>
+<div class="art" aria-hidden="true"><video src="/v/film-white.mp4" poster="/i/x.f4712bf9f601.jpg" autoplay muted loop playsinline preload="auto"></video></div>
 <section class="side">
 <h1 class="names"><span>Alireza Emtiaz</span><em>&amp;</em><span>Saqar Khakdan</span></h1>
+<div class="rule" aria-hidden="true"></div>
 <p class="kick">Private Collections</p>
 <form method="post" action="/members/login"><input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" autofocus required><button type="submit">Enter</button></form>
 ${msg}
