@@ -6077,6 +6077,7 @@ body.a3 main.lovejp .jpnav a{color:#a3a39e!important}
 body.a3 main.lovejp .jpnav a:hover{color:#fff!important}
 body.a3 main.lovejp .jphero{max-width:none;display:flex;justify-content:center}
 body.a3 main.lovejp .jphero img{width:auto!important;max-width:min(860px,92vw);max-height:68vh}
+body.a3 main.jp img{cursor:pointer}
 </style>
 <script>
 (function(){
@@ -6150,6 +6151,8 @@ body.a3 main.lovejp .jphero img{width:auto!important;max-width:min(860px,92vw);m
     document.querySelectorAll(".jsg").forEach((a,i)=>{if(a.querySelector(".lcap"))return;a.insertAdjacentHTML("beforeend",`<span class="lcap"><b>Future Fossils · ${String(i+1).padStart(2,"0")}</b><i>Alireza Emtiaz &amp; Saqar Khakdan</i></span>`)});
   }
   const v=document.getElementById("view");if(v)new MutationObserver(deco).observe(v,{childList:true,subtree:false});deco();
+  /* piece pages: tap a photo to move on to the next photo (the last one stays) */
+  document.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest("main.jp img");if(!im)return;const all=[...document.querySelectorAll("main.jp img")].filter(x=>x.offsetParent!==null),i=all.indexOf(im);if(i<0||i===all.length-1)return;e.preventDefault();const nx=all[i+1],r=nx.getBoundingClientRect(),y=scrollY+r.top-Math.max(0,(innerHeight-r.height)/2);scrollTo({top:Math.max(0,y),behavior:"smooth"})});
   /* softer ink: the app paints header text pure white inline; tone it down */
   const soft=()=>{if(document.body.classList.contains("ffbg"))return;document.querySelectorAll(".bar [style*='255, 255, 255'],#left [style*='255, 255, 255'],.bar[style*='255, 255, 255']").forEach(e=>{if(/color:\s*rgb\(255, 255, 255\)/.test(e.getAttribute("style")||""))e.style.setProperty("color","#cfcfca","important")})};
   const hb=document.querySelector(".bar"),lf=document.getElementById("left");
