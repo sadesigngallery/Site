@@ -5991,6 +5991,9 @@ body.a3 main.a3home .a3t em{color:#6f6f6b!important;border-color:#4a4a47!importa
 body.a3 main.a3home .a3t:hover em{color:#a3a39e!important;-webkit-text-fill-color:#a3a39e!important;border-color:#a3a39e!important}
 body.a3 .lcap.lw u{color:#6f6f6b!important;border-bottom-color:#4a4a47!important}
 body.a3 main.lovec .lcell:hover .lcap.lw u{color:#a3a39e!important;border-bottom-color:#a3a39e!important}
+/* Love Collection: real-size proportions, centred in the image column */
+body.a3 main.lovec .lcell[data-sz] img{aspect-ratio:auto!important;height:auto!important;object-fit:fill!important;justify-self:center;align-self:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent)!important}
+body.a3 main.lovec .lcell{min-height:0}
 </style>
 <script>
 (function(){
@@ -6004,6 +6007,9 @@ body.a3 main.lovec .lcell:hover .lcap.lw u{color:#a3a39e!important;border-bottom
       h.insertAdjacentHTML("beforeend",`<section class="pcart"><p class="pckick">${fa?"هنرمندان":"The Artists"}</p><div class="pcart-g">${P.map(([k,en,fn,role,bio])=>`<figure>${IMG[k]?`<img src="${IMG[k]}" alt="${en}" loading="lazy">`:""}<figcaption><b dir="ltr">${en}</b>${fa?`<small>${fn}</small>`:""}<i>${role}</i><p${fa?' dir="rtl"':""}>${bio}</p></figcaption></figure>`).join("")}</div></section>`)}
     const by=(document.querySelector(".lovec .lby")||{}).textContent||"Sa Editions";
     {const g=document.querySelector(".lgrid");if(g&&!g.dataset.ord&&g.children.length>1){g.dataset.ord="1";g.insertBefore(g.children[1],g.children[0])}}
+    /* Love Collection: each work cropped to itself and sized in proportion to its real dimensions */
+    const LSC={"0":["members/i/lsc0.cd7a70df22.webp",73.0],"1":["members/i/lsc1.b3f5d6a809.webp",68.6],"2":["members/i/lsc2.f6287f05a2.webp",72.2],"3":["members/i/lsc3.ced688258d.webp",71.9],"4":["members/i/lsc4.1387b1548b.webp",56.0],"5":["members/i/lsc5.22894daaaa.webp",98.5],"6":["members/i/lsc6.431eee761f.webp",50.2],"7":["members/i/lsc7.5f056098d5.webp",60.7],"8":["members/i/lsc8.c3f0e06867.webp",78.5],"9":["members/i/lsc9.0d89f90ce6.webp",32.4],"10":["members/i/lsc10.fa9c38b9d6.webp",79.5],"11":["members/i/lsc11.a2bb12aba5.webp",82.7],"12":["members/i/lsc12.478f1daf59.webp",33.4],"13":["members/i/lsc13.b8706d0c63.webp",72.9],"14":["members/i/lsc14.11591acbed.webp",51.3],"15":["members/i/lsc15.57701b75af.webp",42.7],"16":["members/i/lsc16.9210a4f740.webp",30.7],"17":["members/i/lsc17.0f432801dd.webp",76.0]};
+    document.querySelectorAll("main.lovec .lcell").forEach(a=>{if(a.dataset.sz)return;const n=+(a.getAttribute("href")||"").split("/").pop(),c=LSC[n],im=a.querySelector("img");if(!c||!im)return;a.dataset.sz="1";im.src=c[0];im.style.setProperty("width",c[1]+"%","important")});
     document.querySelectorAll(".lcell").forEach(a=>{if(a.querySelector(".lcap"))return;const n=+(a.getAttribute("href")||"").split("/").pop(),x=(typeof LS!=="undefined"&&LS[n])||null;if(!x)return;
       a.insertAdjacentHTML("beforeend",`<span class="lcap lw"><b>Love Seat</b><em>${up(x.name||"")}</em><i>${x.dims?x.dims+" cm":""}</i><i>One of a kind</i><u>View artwork</u></span>`)});
     /* sub-site: the two artists' gallery, no Sa brand */
