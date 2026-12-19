@@ -6103,11 +6103,16 @@ body.a3 main.jp .pcnext svg{width:100%;height:100%;display:block}
 body.a3 main.lovejp .pcnext,body.a3 main.jp .pccar.ondark .pcnext,body.a3 main.jp.jpdkh .pcnext{color:#d8d8d3}
 body.a3 main.jp .pccar.atend .pcnext{opacity:0;pointer-events:none}
 @media(max-width:760px){body.a3 main.jp .pcnext{top:calc(min(62vh,520px)/2 - 26px);width:34px;height:52px;right:6px}}
+body.a3 main.jp .pcdots{display:flex;justify-content:center;gap:9px;margin:18px 0 0}
+body.a3 main.jp .pcdots i{width:5px;height:5px;border-radius:50%;background:#333;opacity:.25;transition:opacity .4s}
+body.a3 main.jp .pcdots i.on{opacity:.9}
+body.a3 main.lovejp .pcdots i,body.a3 main.jp.jpdkh .pcdots i{background:#d8d8d3}
+body.a3 main.jp.jpdkh .pcdots{margin:0;padding:18px 0 0;background:var(--jpt,#1c1d1f)}
 </style>
 <script>
 (function(){
   const up=s=>s?s.charAt(0).toUpperCase()+s.slice(1):"";
-  window.pcCar=list=>`<div class="pccar"><div class="pctrack">${list.map(o=>`<figure class="pcs ${o.cls||""}"${o.bg?` style="background:${o.bg}"`:""}><img src="${o.src}" alt="" draggable="false"></figure>`).join("")}</div>${list.length>1?`<button type="button" class="pcnext" aria-label="Next photo"><svg viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 6l12 18L6 42"/></svg></button><p class="pccount"><b>01</b> / ${String(list.length).padStart(2,"0")}</p>`:""}</div>`;
+  window.pcCar=list=>`<div class="pccar"><div class="pctrack">${list.map(o=>`<figure class="pcs ${o.cls||""}"${o.bg?` style="background:${o.bg}"`:""}><img src="${o.src}" alt="" draggable="false"></figure>`).join("")}</div>${list.length>1?`<button type="button" class="pcnext" aria-label="Next photo"><svg viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 6l12 18L6 42"/></svg></button><p class="pcdots" aria-hidden="true">${list.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</p>`:""}</div>`;
 
   function deco(){
     const h=document.querySelector(".a3home");
@@ -6181,7 +6186,7 @@ body.a3 main.jp .pccar.atend .pcnext{opacity:0;pointer-events:none}
   const v=document.getElementById("view");if(v)new MutationObserver(deco).observe(v,{childList:true,subtree:false});deco();
   /* piece pages: photos in a sideways slider; a tap moves to the next photo (the last one stays) */
   document.addEventListener("click",e=>{const nb=e.target.closest&&e.target.closest(".pcnext");let im=e.target.closest&&e.target.closest(".pccar .pcs");if(nb){const t=nb.parentElement.querySelector(".pctrack");im=t.children[Math.round(t.scrollLeft/t.clientWidth)]}if(!im)return;const tr=im.parentElement,all=[...tr.children],i=all.indexOf(im);if(i<0||i===all.length-1)return;e.preventDefault();tr.scrollTo({left:all[i+1].offsetLeft,behavior:"smooth"})});
-  document.addEventListener("scroll",e=>{const tr=e.target;if(!tr.classList||!tr.classList.contains("pctrack"))return;const i=Math.round(tr.scrollLeft/tr.clientWidth),c=tr.parentElement.querySelector(".pccount b");if(c)c.textContent=String(i+1).padStart(2,"0");tr.parentElement.classList.toggle("atend",i>=tr.children.length-1);const sl=tr.children[i];tr.parentElement.classList.toggle("ondark",!!(sl&&sl.style.background)||!!tr.closest(".lovejp"))},true);
+  document.addEventListener("scroll",e=>{const tr=e.target;if(!tr.classList||!tr.classList.contains("pctrack"))return;const i=Math.round(tr.scrollLeft/tr.clientWidth);tr.parentElement.querySelectorAll(".pcdots i").forEach((d,k)=>d.classList.toggle("on",k===i));tr.parentElement.classList.toggle("atend",i>=tr.children.length-1);const sl=tr.children[i];tr.parentElement.classList.toggle("ondark",!!(sl&&sl.style.background)||!!tr.closest(".lovejp"))},true);
   /* softer ink: the app paints header text pure white inline; tone it down */
   const soft=()=>{if(document.body.classList.contains("ffbg"))return;document.querySelectorAll(".bar [style*='255, 255, 255'],#left [style*='255, 255, 255'],.bar[style*='255, 255, 255']").forEach(e=>{if(/color:\s*rgb\(255, 255, 255\)/.test(e.getAttribute("style")||""))e.style.setProperty("color","#cfcfca","important")})};
   const hb=document.querySelector(".bar"),lf=document.getElementById("left");
