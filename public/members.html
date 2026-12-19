@@ -6005,7 +6005,7 @@ body.a3 main.lovec .lcell:hover .lcap.lw u{color:#a3a39e!important;border-bottom
     const by=(document.querySelector(".lovec .lby")||{}).textContent||"Sa Editions";
     {const g=document.querySelector(".lgrid");if(g&&!g.dataset.ord&&g.children.length>1){g.dataset.ord="1";g.insertBefore(g.children[1],g.children[0])}}
     document.querySelectorAll(".lcell").forEach(a=>{if(a.querySelector(".lcap"))return;const n=+(a.getAttribute("href")||"").split("/").pop(),x=(typeof LS!=="undefined"&&LS[n])||null;if(!x)return;
-      a.insertAdjacentHTML("beforeend",`<span class="lcap lw"><b>Love Seat</b><em>${up(x.name||"")}</em><i>${x.dims?x.dims+" cm":""}</i><i>One of a kind</i><u>View the work</u></span>`)});
+      a.insertAdjacentHTML("beforeend",`<span class="lcap lw"><b>Love Seat</b><em>${up(x.name||"")}</em><i>${x.dims?x.dims+" cm":""}</i><i>One of a kind</i><u>View artwork</u></span>`)});
     /* sub-site: the two artists' gallery, no Sa brand */
     const AN="Alireza Emtiaz & Saqar Khakdan";
     if(document.title!==AN+" · Private Collections")document.title=AN+" · Private Collections";
