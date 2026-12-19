@@ -5958,6 +5958,21 @@ body.a3 .pcart .pckick{margin:0 0 40px;font-size:11px;letter-spacing:.38em;text-
 body.a3 main.a3home .a3t{width:100%;max-width:660px;margin-left:auto!important;margin-right:auto!important}
 body.a3 .pcwm{gap:2.2em!important}
 @media(max-width:640px){body.a3 .pcwm{gap:8px!important}body.a3 .pcwm .amp{font-size:10px!important}}
+/* Love Collection: one work per row, editorial presentation */
+body.a3 main.lovec .lgrid{display:block!important;max-width:1280px!important;margin:56px auto 0!important;padding:0 24px!important}
+body.a3 main.lovec .lcell{display:grid!important;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:center;gap:40px 64px;padding:88px 0!important;margin:0!important;border-top:1px solid #1b1b1b;text-decoration:none}
+body.a3 main.lovec .lcell:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
+body.a3 main.lovec .lcell:nth-child(even) img{order:2}
+body.a3 main.lovec .lcell img{width:100%!important;height:auto!important;aspect-ratio:16/9!important;object-fit:contain!important;background:none!important;border-radius:0!important;-webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 16%,#000 84%,transparent 99%),linear-gradient(transparent 1%,#000 14%,#000 86%,transparent 99%)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(90deg,transparent 1%,#000 16%,#000 84%,transparent 99%),linear-gradient(transparent 1%,#000 14%,#000 86%,transparent 99%)!important;mask-composite:intersect!important;filter:contrast(1.12);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+body.a3 main.lovec .lcell:hover img{transform:scale(1.035)}
+body.a3 main.lovec .lcap.lw{display:flex!important;flex-direction:column;align-items:center;text-align:center!important;margin:0!important;max-width:none}
+body.a3 .lcap.lw .lnum{font-size:84px;line-height:1;font-weight:200;color:#fff;opacity:.16;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+body.a3 .lcap.lw b{margin-top:22px;font-size:11px!important;letter-spacing:.42em!important;font-weight:400!important;color:#8a8a8a!important;text-transform:uppercase}
+body.a3 .lcap.lw em{display:block;margin-top:12px;font-style:normal;font-size:clamp(26px,3vw,40px);letter-spacing:.22em;text-transform:uppercase;font-weight:300;color:#fff}
+body.a3 .lcap.lw i{display:block;margin-top:10px;font-style:normal;font-size:12px!important;letter-spacing:.14em;color:#9a9a9a!important}
+body.a3 .lcap.lw i:empty{display:none}
+body.a3 .lcap.lw u{margin-top:30px;text-decoration:none;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#fff;padding-bottom:5px;border-bottom:1px solid #fff}
+@media(max-width:760px){body.a3 main.lovec .lcell,body.a3 main.lovec .lcell:nth-child(even){grid-template-columns:1fr;padding:56px 0!important;gap:22px}body.a3 main.lovec .lcell:nth-child(even) img{order:0}body.a3 .lcap.lw .lnum{font-size:56px}}
 </style>
 <script>
 (function(){
@@ -5971,7 +5986,7 @@ body.a3 .pcwm{gap:2.2em!important}
       h.insertAdjacentHTML("beforeend",`<section class="pcart"><p class="pckick">${fa?"هنرمندان":"The Artists"}</p><div class="pcart-g">${P.map(([k,en,fn,role,bio])=>`<figure>${IMG[k]?`<img src="${IMG[k]}" alt="${en}" loading="lazy">`:""}<figcaption><b dir="ltr">${en}</b>${fa?`<small>${fn}</small>`:""}<i>${role}</i><p${fa?' dir="rtl"':""}>${bio}</p></figcaption></figure>`).join("")}</div></section>`)}
     const by=(document.querySelector(".lovec .lby")||{}).textContent||"Sa Editions";
     document.querySelectorAll(".lcell").forEach(a=>{if(a.querySelector(".lcap"))return;const n=+(a.getAttribute("href")||"").split("/").pop(),x=(typeof LS!=="undefined"&&LS[n])||null;if(!x)return;
-      a.insertAdjacentHTML("beforeend",`<span class="lcap"><b>Love Seat${x.name?" · "+up(x.name):""}</b><i>${by}${x.dims?" · "+x.dims+" cm":""}</i></span>`)});
+      a.insertAdjacentHTML("beforeend",`<span class="lcap lw"><span class="lnum">${String(n+1).padStart(2,"0")}</span><b>Love Seat</b><em>${up(x.name||"")}</em><i>${x.dims?x.dims+" cm":""}</i><i>One of a kind</i><u>View the work</u></span>`)});
     /* sub-site: the two artists' gallery, no Sa brand */
     const AN="Alireza Emtiaz & Saqar Khakdan";
     if(document.title!==AN+" · Private Collections")document.title=AN+" · Private Collections";
