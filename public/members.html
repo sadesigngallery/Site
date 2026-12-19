@@ -5994,6 +5994,20 @@ body.a3 main.lovec .lcell:hover .lcap.lw u{color:#a3a39e!important;border-bottom
 /* Love Collection: real-size proportions, centred in the image column */
 body.a3 main.lovec .lcell[data-sz] img{aspect-ratio:auto!important;height:auto!important;object-fit:fill!important;justify-self:center;align-self:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent)!important}
 body.a3 main.lovec .lcell{min-height:0}
+/* sub-site About: sculpture */
+body.a3 main.pcabout{max-width:1040px!important;margin:0 auto!important;padding:40px 24px 80px!important;text-align:center}
+body.a3 main.pcabout .pclead{max-width:760px;margin:26px auto 0;font-size:clamp(20px,2.2vw,28px);font-weight:200;line-height:1.5;color:#d8d8d3!important}
+body.a3 main.pcabout .pcbody{max-width:620px;margin:56px auto 0}
+body.a3 main.pcabout .pcbody p{margin:0 0 22px;font-size:14px;line-height:1.85;color:#a3a39e!important}
+body.a3 main.pcabout blockquote{margin:44px 0 0;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#cfcfca}
+body.a3 main.pcabout[dir=rtl] blockquote{letter-spacing:0;font-size:16px}
+body.a3 main.pcabout .pclinks{display:flex;justify-content:center;gap:36px;margin:52px 0 0}
+body.a3 main.pcabout .pclinks a{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#6f6f6b!important;text-decoration:none;padding-bottom:5px;border-bottom:1px solid #4a4a47}
+body.a3 main.pcabout .pclinks a:hover{color:#a3a39e!important;border-color:#a3a39e}
+body.a3 main.pcabout .pckick{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:#d8d8d3;margin:0}
+html:has(body.a3.aboutd),body.a3.aboutd,body.a3.aboutd #view,body.a3.aboutd main.pcabout,body.a3.aboutd .bar,body.a3.aboutd footer{background:#000!important}
+body.a3 main.pcabout .pcart figcaption,body.a3 main.pcabout .pcart b,body.a3 main.pcabout .pcart i,body.a3 main.pcabout .pcart p{text-align:center!important}
+body.a3 main.pcabout .pcart{border-top:1px solid #1b1b1b!important}
 </style>
 <script>
 (function(){
@@ -6001,10 +6015,23 @@ body.a3 main.lovec .lcell{min-height:0}
   function deco(){
     const h=document.querySelector(".a3home");
     if(h&&!h.querySelector(".a3kick")){h.insertAdjacentHTML("afterbegin",'<p class="a3kick">Private Collections</p>');h.querySelectorAll(".a3t").forEach(a=>a.insertAdjacentHTML("beforeend","<em>Discover</em>"))}
-    if(h&&!h.querySelector(".pcart")){
-      const fa=(typeof L!=="undefined"&&L==="fa"),tb=(typeof TX==="function"&&TX()&&TX().bio)||{};
-      const P=[["a-alireza","Alireza Emtiaz","علیرضا امتیاز",fa?"معمار · مجسمه‌ساز":"Architect · Sculptor",fa?BIO.alirezaFa:(tb.alireza||BIO.alireza)],["a-saqar","Saqar Khakdan","ساغر خاکدان",fa?"طراح · هنرمند":"Designer · Artist",fa?BIO.saqarFa:(tb.saqar||BIO.saqar)]];
-      h.insertAdjacentHTML("beforeend",`<section class="pcart"><p class="pckick">${fa?"هنرمندان":"The Artists"}</p><div class="pcart-g">${P.map(([k,en,fn,role,bio])=>`<figure>${IMG[k]?`<img src="${IMG[k]}" alt="${en}" loading="lazy">`:""}<figcaption><b dir="ltr">${en}</b>${fa?`<small>${fn}</small>`:""}<i>${role}</i><p${fa?' dir="rtl"':""}>${bio}</p></figcaption></figure>`).join("")}</div></section>`)}
+    /* sub-site: the artists as sculptors (shared by the landing and About) */
+    const PCA={en:{a:["Alireza Emtiaz","Sculptor","Alireza Emtiaz, born in Tehran in 1974, is a sculptor trained as an architect. His work moves between sculpture, space and the body, exploring our relationship with space and the presence of another, a line of inquiry that, in Love Seat, becomes a study of distance, intimacy and the dynamics between two people."],
+      s:["Saqar Khakdan","Sculptor","Saqar Khakdan, born in Shiraz in 1987, is a sculptor and artist. Her work grows from an ongoing search for new forms and new ways of expressing human relationships, a pursuit that, in Love Seat, turns form into a means of exploring intimacy, tension, attachment and the emotional boundaries between people."],
+      h:"About",lead:"Alireza Emtiaz and Saqar Khakdan make sculpture for and about the human body: forms that hold two people, forms that rest on the skin, forms that are completed only when someone is present.",
+      p:["Their sculptures begin with relation rather than with function. Distance, closeness, weight, touch and gaze are the materials they work with as much as any surface or curve. A work may be sat in, leaned on or worn, yet it never fully prescribes how; each encounter finds its own way into the form.","In the Love Collection, sculpture becomes a place for two. Empty, each work holds a range of relationships yet to occur. When two people enter it, the work becomes active: the smallest movement of one alters the position of the other. When they leave, the sculpture returns to its form, but what took place between them cannot be repeated in exactly the same way.","Future Fossils brings the same inquiry to the scale of the hand and the body. These small sculptures are made to be worn, carrying the forms of the larger works close to the skin.","What rests on the body today will speak of us tomorrow."],
+      k1:"Love Collection",k2:"Future Fossils Collection",art:"The Artists"},
+     fa:{a:["Alireza Emtiaz · علیرضا امتیاز","مجسمه‌ساز","علیرضا امتیاز، متولد ۱۳۵۳ در تهران، مجسمه‌سازی است که معماری خوانده است. کارش میان مجسمه، فضا و بدن در حرکت است و نسبت ما با فضا و حضورِ دیگری را می‌کاود؛ پرسشی که در «لاوسیت» به مطالعهٔ فاصله، صمیمیت و پویایی میان دو نفر بدل می‌شود."],
+      s:["Saqar Khakdan · ساغر خاکدان","مجسمه‌ساز","ساغر خاکدان، متولد ۱۳۶۶ در شیراز، مجسمه‌ساز و هنرمند است. کارش از جست‌وجویی پیوسته برای فرم‌های تازه و راه‌های تازهٔ بیان رابطه‌های انسانی می‌آید؛ جست‌وجویی که در «لاوسیت» فرم را به ابزاری برای کاوش صمیمیت، کشش، دلبستگی و مرزهای عاطفی میان آدم‌ها بدل می‌کند."],
+      h:"دربارهٔ ما",lead:"علیرضا امتیاز و ساغر خاکدان مجسمه می‌سازند، برای بدن انسان و دربارهٔ آن: فرم‌هایی که دو نفر را در خود جا می‌دهند، فرم‌هایی که روی پوست می‌نشینند، فرم‌هایی که تنها با حضور کسی کامل می‌شوند.",
+      p:["مجسمه‌های آن‌ها از رابطه آغاز می‌شوند، نه از کاربرد. فاصله، نزدیکی، وزن، لمس و نگاه به اندازهٔ هر سطح و انحنا مادهٔ کار آن‌هاست. می‌شود در یک اثر نشست، به آن تکیه داد یا آن را پوشید، اما اثر هرگز کاملاً نمی‌گوید چگونه؛ هر مواجهه راه خودش را به درون فرم پیدا می‌کند.","در «لاوسیت»، مجسمه جایی برای دو نفر می‌شود. هر اثر در حالت خالی، طیفی از رابطه‌هایی را در خود نگه می‌دارد که هنوز رخ نداده‌اند. وقتی دو نفر واردش می‌شوند، اثر فعال می‌شود و کوچک‌ترین حرکت یکی، جای دیگری را تغییر می‌دهد. وقتی می‌روند، مجسمه به فرم خود بازمی‌گردد، اما آنچه میانشان گذشت دقیقاً همان‌طور تکرار نمی‌شود.","«فسیل‌های آینده» همین پرسش را به مقیاس دست و بدن می‌آورد: مجسمه‌هایی کوچک برای پوشیدن، که فرم آثار بزرگ‌تر را تا نزدیکی پوست می‌برند.","آنچه امروز بر بدن می‌نشیند، فردا از ما سخن خواهد گفت."],
+      k1:"لاوسیت",k2:"فسیل‌های آینده",art:"هنرمندان"}};
+    const pcL=()=>(typeof L!=="undefined"&&L==="fa")?PCA.fa:PCA.en;
+    const pcArt=(T)=>`<div class="pcart-g">${[["a-alireza",T.a],["a-saqar",T.s]].map(([k,[nm,role,bio]])=>`<figure>${IMG[k]?`<img src="${IMG[k]}" alt="${nm}" loading="lazy">`:""}<figcaption><b dir="ltr">${nm}</b><i>${role}</i><p>${bio}</p></figcaption></figure>`).join("")}</div>`;
+    const ab=document.querySelector("#view main.page.about");
+    if(ab&&!ab.dataset.pc){const T=pcL(),fa=T===PCA.fa;ab.dataset.pc="1";ab.classList.add("pcabout");ab.setAttribute("dir",fa?"rtl":"ltr");
+      ab.innerHTML=`<p class="pckick">${T.h}</p><p class="pclead">${T.lead}</p><div class="pcbody">${T.p.slice(0,3).map(x=>`<p>${x}</p>`).join("")}<blockquote>${T.p[3]}</blockquote></div><div class="pclinks"><a href="#/sculpture">${T.k1}</a><a href="#/jewellery">${T.k2}</a></div><section class="pcart"><p class="pckick">${T.art}</p>${pcArt(T)}</section>`}
+    if(h&&!h.querySelector(".pcart")){const T=pcL();h.insertAdjacentHTML("beforeend",`<section class="pcart"><p class="pckick">${T.art}</p>${pcArt(T)}</section>`)}
     const by=(document.querySelector(".lovec .lby")||{}).textContent||"Sa Editions";
     {const g=document.querySelector(".lgrid");if(g&&!g.dataset.ord&&g.children.length>1){g.dataset.ord="1";g.insertBefore(g.children[1],g.children[0])}}
     /* Love Collection: each work cropped to itself and sized in proportion to its real dimensions */
