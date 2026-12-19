@@ -5928,6 +5928,32 @@ body.a3 .a3t span,body.a3 .a3t em{display:block;text-align:center!important;marg
 body.a3 main.lovep .lmeta,body.a3 main.lovep .crumb{text-align:center!important}
 /* landing: blue Love Seat to the right, reflection fades into black */
 body.a3 main.a3home .a3love img{width:86%!important;margin-left:auto!important;margin-right:0!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%),linear-gradient(#000 62%,transparent 98%)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(90deg,transparent,#000 12%),linear-gradient(#000 62%,transparent 98%)!important;mask-composite:intersect!important}
+/* sub-site: artists' wordmark instead of the Sa logo; Sa menu, icons and footer hidden */
+body.a3 .bar .mark .logo,body.a3 .bar .mark>span:not(.pcwm){display:none!important}
+body.a3 .bar .mark{display:flex!important;align-items:center;justify-content:center;text-decoration:none;margin-left:auto!important;margin-right:auto!important;width:max-content!important;max-width:calc(100% - 140px)}
+body.a3 .pcwm{display:flex;gap:.6em;font-size:13px;letter-spacing:.34em;text-transform:uppercase;font-weight:400;white-space:nowrap;color:inherit}
+body.a3 .pcwm b,body.a3 .bar .mark .pcwm b{font-weight:400!important;letter-spacing:inherit!important;font-size:inherit!important;text-transform:uppercase!important;color:inherit!important;font-family:inherit!important}
+@media(max-width:640px){body.a3 .pcwm{flex-direction:column;align-items:center;gap:6px;font-size:11px;letter-spacing:.3em}}
+body.a3 .bar .right,body.a3 #left .menub,body.a3 #left button,body.a3 #left>a:not(.back){display:none!important}
+body.a3 #foot>nav,body.a3 #foot>.copy{display:none!important}
+body.a3 .pcfoot{display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 20px 40px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a}
+body.a3 .pcfoot a{color:#8a8a8a!important;text-decoration:none;letter-spacing:.12em;text-transform:none;font-size:11px;opacity:.75}
+body.a3.ffbg .pcfoot,body.a3.ffbg .pcfoot a{color:#9a9a9a!important}
+/* sub-site: the artists */
+body.a3 .pcart{grid-column:1/-1;margin-top:40px;padding-top:56px;border-top:1px solid #222;text-align:center}
+body.a3 .pcart-g{display:grid;grid-template-columns:1fr;gap:56px;max-width:980px;margin:0 auto}
+@media(min-width:760px){body.a3 .pcart-g{grid-template-columns:1fr 1fr;gap:48px}}
+body.a3 .pcart figure{margin:0;display:flex;flex-direction:column;align-items:center}
+body.a3 .pcart img{width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;filter:grayscale(1);display:block}
+body.a3 .pcart figcaption{margin-top:20px;max-width:440px}
+body.a3 .pcart b{display:block;font-weight:400;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#fff}
+body.a3 .pcart small{display:block;margin-top:6px;font-size:13px;color:#bbb}
+body.a3 .pcart i{display:block;margin-top:8px;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8a8a8a}
+body.a3 .pcart p{margin:16px 0 0;font-size:14px;line-height:1.75;color:#c4c4c4;text-align:center}
+body.a3 #homebar .hbr{display:none!important}
+body.a3 .pcwm{font-size:14px!important;letter-spacing:.34em!important;font-weight:400!important}
+@media(max-width:640px){body.a3 .pcwm{font-size:11px!important;letter-spacing:.28em!important}}
+body.a3 .pcart .pckick{margin:0 0 40px;font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:#fff}
 </style>
 <script>
 (function(){
@@ -5935,12 +5961,23 @@ body.a3 main.a3home .a3love img{width:86%!important;margin-left:auto!important;m
   function deco(){
     const h=document.querySelector(".a3home");
     if(h&&!h.querySelector(".a3kick")){h.insertAdjacentHTML("afterbegin",'<p class="a3kick">Private Collections</p>');h.querySelectorAll(".a3t").forEach(a=>a.insertAdjacentHTML("beforeend","<em>Discover</em>"))}
+    if(h&&!h.querySelector(".pcart")){
+      const fa=(typeof L!=="undefined"&&L==="fa"),tb=(typeof TX==="function"&&TX()&&TX().bio)||{};
+      const P=[["a-alireza","Alireza Emtiaz","علیرضا امتیاز",fa?"معمار · مجسمه‌ساز":"Architect · Sculptor",fa?BIO.alirezaFa:(tb.alireza||BIO.alireza)],["a-saqar","Saqar Khakdan","ساغر خاکدان",fa?"طراح · هنرمند":"Designer · Artist",fa?BIO.saqarFa:(tb.saqar||BIO.saqar)]];
+      h.insertAdjacentHTML("beforeend",`<section class="pcart"><p class="pckick">${fa?"هنرمندان":"The Artists"}</p><div class="pcart-g">${P.map(([k,en,fn,role,bio])=>`<figure>${IMG[k]?`<img src="${IMG[k]}" alt="${en}" loading="lazy">`:""}<figcaption><b dir="ltr">${en}</b>${fa?`<small>${fn}</small>`:""}<i>${role}</i><p${fa?' dir="rtl"':""}>${bio}</p></figcaption></figure>`).join("")}</div></section>`)}
     const by=(document.querySelector(".lovec .lby")||{}).textContent||"Sa Editions";
     document.querySelectorAll(".lcell").forEach(a=>{if(a.querySelector(".lcap"))return;const n=+(a.getAttribute("href")||"").split("/").pop(),x=(typeof LS!=="undefined"&&LS[n])||null;if(!x)return;
       a.insertAdjacentHTML("beforeend",`<span class="lcap"><b>Love Seat${x.name?" · "+up(x.name):""}</b><i>${by}${x.dims?" · "+x.dims+" cm":""}</i></span>`)});
+    /* sub-site: the two artists' gallery, no Sa brand */
+    const AN="Alireza Emtiaz & Saqar Khakdan";
+    if(document.title!==AN+" · Private Collections")document.title=AN+" · Private Collections";
+    const mk=document.querySelector(".bar .mark");
+    if(mk&&!mk.querySelector(".pcwm")){mk.setAttribute("aria-label",AN);mk.insertAdjacentHTML("beforeend",'<span class="pcwm"><b>Alireza Emtiaz</b><b>&amp; Saqar Khakdan</b></span>')}
+    const ft=document.getElementById("foot");
+    if(ft&&!ft.querySelector(".pcfoot"))ft.insertAdjacentHTML("beforeend",'<div class="pcfoot" dir="ltr"><span>© 2026 Alireza Emtiaz &amp; Saqar Khakdan</span><a href="https://sa-editions.com/">sa-editions.com</a></div>');
     document.body.classList.toggle("ffbg",!!document.querySelector("#view main.ff"));
     document.querySelectorAll(".jsg").forEach(a=>{const m=(a.querySelector("img")||{}).getAttribute?.("src")||"";if(/\/jn2\./.test(m))a.classList.add("jdark","jd2");if(/\/jn3\./.test(m))a.classList.add("jdark","jd3")});
-    document.querySelectorAll(".jsg").forEach((a,i)=>{if(a.querySelector(".lcap"))return;a.insertAdjacentHTML("beforeend",`<span class="lcap"><b>Future Fossils · ${String(i+1).padStart(2,"0")}</b><i>Sa Editions</i></span>`)});
+    document.querySelectorAll(".jsg").forEach((a,i)=>{if(a.querySelector(".lcap"))return;a.insertAdjacentHTML("beforeend",`<span class="lcap"><b>Future Fossils · ${String(i+1).padStart(2,"0")}</b><i>Alireza Emtiaz &amp; Saqar Khakdan</i></span>`)});
   }
   const v=document.getElementById("view");if(v)new MutationObserver(deco).observe(v,{childList:true,subtree:false});deco();
 })();
