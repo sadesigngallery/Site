@@ -5967,7 +5967,7 @@ body.a3 main.lovec .lcell img{width:100%!important;height:auto!important;aspect-
 body.a3 main.lovec .lcell:hover img{transform:scale(1.035)}
 body.a3 main.lovec .lcap.lw{display:flex!important;flex-direction:column;align-items:center;text-align:center!important;margin:0!important;max-width:none}
 body.a3 .lcap.lw .lnum{font-size:84px;line-height:1;font-weight:200;color:#fff;opacity:.16;letter-spacing:.04em;font-variant-numeric:tabular-nums}
-body.a3 .lcap.lw b{margin-top:22px;font-size:11px!important;letter-spacing:.42em!important;font-weight:400!important;color:#8a8a8a!important;text-transform:uppercase}
+body.a3 .lcap.lw b{margin-top:0;font-size:11px!important;letter-spacing:.42em!important;font-weight:400!important;color:#8a8a8a!important;text-transform:uppercase}
 body.a3 .lcap.lw em{display:block;margin-top:12px;font-style:normal;font-size:clamp(26px,3vw,40px);letter-spacing:.22em;text-transform:uppercase;font-weight:300;color:#fff}
 body.a3 .lcap.lw i{display:block;margin-top:10px;font-style:normal;font-size:12px!important;letter-spacing:.14em;color:#9a9a9a!important}
 body.a3 .lcap.lw i:empty{display:none}
@@ -5985,8 +5985,9 @@ body.a3 .lcap.lw u{margin-top:30px;text-decoration:none;font-size:10px;letter-sp
       const P=[["a-alireza","Alireza Emtiaz","علیرضا امتیاز",fa?"معمار · مجسمه‌ساز":"Architect · Sculptor",fa?BIO.alirezaFa:(tb.alireza||BIO.alireza)],["a-saqar","Saqar Khakdan","ساغر خاکدان",fa?"طراح · هنرمند":"Designer · Artist",fa?BIO.saqarFa:(tb.saqar||BIO.saqar)]];
       h.insertAdjacentHTML("beforeend",`<section class="pcart"><p class="pckick">${fa?"هنرمندان":"The Artists"}</p><div class="pcart-g">${P.map(([k,en,fn,role,bio])=>`<figure>${IMG[k]?`<img src="${IMG[k]}" alt="${en}" loading="lazy">`:""}<figcaption><b dir="ltr">${en}</b>${fa?`<small>${fn}</small>`:""}<i>${role}</i><p${fa?' dir="rtl"':""}>${bio}</p></figcaption></figure>`).join("")}</div></section>`)}
     const by=(document.querySelector(".lovec .lby")||{}).textContent||"Sa Editions";
+    {const g=document.querySelector(".lgrid");if(g&&!g.dataset.ord&&g.children.length>1){g.dataset.ord="1";g.insertBefore(g.children[1],g.children[0])}}
     document.querySelectorAll(".lcell").forEach(a=>{if(a.querySelector(".lcap"))return;const n=+(a.getAttribute("href")||"").split("/").pop(),x=(typeof LS!=="undefined"&&LS[n])||null;if(!x)return;
-      a.insertAdjacentHTML("beforeend",`<span class="lcap lw"><span class="lnum">${String(n+1).padStart(2,"0")}</span><b>Love Seat</b><em>${up(x.name||"")}</em><i>${x.dims?x.dims+" cm":""}</i><i>One of a kind</i><u>View the work</u></span>`)});
+      a.insertAdjacentHTML("beforeend",`<span class="lcap lw"><b>Love Seat</b><em>${up(x.name||"")}</em><i>${x.dims?x.dims+" cm":""}</i><i>One of a kind</i><u>View the work</u></span>`)});
     /* sub-site: the two artists' gallery, no Sa brand */
     const AN="Alireza Emtiaz & Saqar Khakdan";
     if(document.title!==AN+" · Private Collections")document.title=AN+" · Private Collections";
