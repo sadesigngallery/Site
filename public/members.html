@@ -6047,6 +6047,11 @@ html:has(body.a3.jplb){background:#d6d7db!important}
 body.a3 main.jp.jpdk .jpspec{border-top:0}
 body.a3.jplb footer{box-shadow:0 0 0 100vmax #d6d7db!important}
 body.a3.jpdkb footer{box-shadow:0 0 0 100vmax var(--jpt,#1c1d1f)!important}
+/* piece page whose main photo is dark: everything below it is dark too */
+body.a3 main.jp.jpdkh .jpband.jpmain{margin-bottom:0}
+body.a3 main.jp.jpdkh .jphead{background:var(--jpt,#1c1d1f)!important;width:100vw;margin:0 0 0 calc(50% - 50vw);padding:44px 24px 0}
+body.a3 main.jp.jpdkh .jpkick,body.a3 main.jp.jpdkh .jpby{color:#8f8f8b!important}
+body.a3 main.jp.jpdkh .jpnum{color:#d8d8d3!important}
 </style>
 <script>
 (function(){
@@ -6098,7 +6103,7 @@ body.a3.jpdkb footer{box-shadow:0 0 0 100vmax var(--jpt,#1c1d1f)!important}
        const img=(key,cls)=>DARK[key]?`<figure class="jpband ${cls||""}" style="background:${DARK[key]}"><img src="${IMG[key]}" alt=""></figure>`:`<figure class="jphero ${cls||""}"><img src="${IMG[key]}" alt=""></figure>`;
        ff.classList.add("jp");
        ff.innerHTML=`<p class="jpback"><a href="#/jewellery">\u2190 Future Fossils</a></p>${img(k,"jpmain")}<header class="jphead"><p class="jpkick">Future Fossils</p><h1 class="jpnum">${num}</h1><p class="jpby">Alireza Emtiaz &amp; Saqar Khakdan</p></header>${(FFX[n]||[]).map(x=>img(x,"jpx")).join("")}<div class="jptail"><dl class="jpspec"><div><dt>${fa?"مجموعه":"Collection"}</dt><dd>Future Fossils</dd></div><div><dt>${fa?"هنرمندان":"Artists"}</dt><dd dir="ltr">Alireza Emtiaz &amp; Saqar Khakdan</dd></div></dl><nav class="jpnav">${n>0?`<a href="#/jewellery/${n-1}">\u2190 ${String(n).padStart(2,"0")}</a>`:"<span></span>"}<a href="#/jewellery">${fa?"همهٔ قطعه‌ها":"All pieces"}</a>${n<N-1?`<a href="#/jewellery/${n+1}">${String(n+2).padStart(2,"0")} \u2192</a>`:"<span></span>"}</nav></div>`;
-       {const last=(FFX[n]&&FFX[n].length)?FFX[n][FFX[n].length-1]:k,TC={jn2:"#18181c",jn3:"#1c1d1f"};if(TC[last]){ff.classList.add("jpdk");document.body.style.setProperty("--jpt",TC[last])}document.body.classList.toggle("jpdkb",!!TC[last]);document.body.classList.toggle("jplb",!TC[last])}
+       {const last=(FFX[n]&&FFX[n].length)?FFX[n][FFX[n].length-1]:k,TC={jn2:"#18181c",jn3:"#1c1d1f"};if(TC[last]&&last===k)ff.classList.add("jpdkh");if(TC[last]){ff.classList.add("jpdk");document.body.style.setProperty("--jpt",TC[last])}document.body.classList.toggle("jpdkb",!!TC[last]);document.body.classList.toggle("jplb",!TC[last])}
        scrollTo(0,0)}}}
     {const ff=document.querySelector("#view main.ff"),ph=ff&&ff.querySelector("p.phil");if(ph&&!ff.querySelector(".fftext")){const fa=(typeof L!=="undefined"&&L==="fa");ph.insertAdjacentHTML("afterend",fa?'<p class="fftext" dir="rtl">«فسیل‌های آینده» جایی میان استخوان، حشره و معماری ایستاده‌اند؛ گویی بقایای جانداری‌اند که هنوز زاده نشده است. پتینهٔ سبزآبی همچون زنگار زمان بر آن‌ها نشسته و لبه‌های طلایی‌شان رو به آینده دارد. ارگانیک در ظاهر و شکل‌گرفته با مدل‌سازی دیجیتال، هر قطعه مجسمه‌ای است برای بدن: نه فقط برای دیده شدن، که برای حس کردن و پوشیدن.</p>':'<p class="fftext">Future Fossils sit somewhere between bone, insect and architecture, like the remains of a creature that has not yet existed. A blue-green patina settles on them as the residue of time, while their gilded edges point forward. Organic in appearance and shaped through digital modelling, each piece is a sculpture made for the body: not only to be seen, but to be felt and worn.</p>')}}
     document.querySelectorAll(".jsg").forEach(a=>{const m=(a.querySelector("img")||{}).getAttribute?.("src")||"";if(/\/jn2\./.test(m))a.classList.add("jdark","jd2");if(/\/jn3\./.test(m))a.classList.add("jdark","jd3")});
