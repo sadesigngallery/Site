@@ -53,8 +53,9 @@ form{margin-top:64px;display:flex;align-items:center;width:min(290px,100%);borde
 form:focus-within{border-color:#8f8f8b}
 input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:300;letter-spacing:.3em;padding:11px 0;border:0;background:none;color:var(--ink);outline:none}
 input::placeholder{color:#4f4f4c;letter-spacing:.44em;text-transform:uppercase;font-size:9px}
-button{font:inherit;font-size:9px;letter-spacing:.4em;text-transform:uppercase;padding:11px 0 11px 16px;border:0;background:none;color:var(--dim);cursor:pointer;transition:color .5s}
-button:hover{color:var(--ink)}
+button{display:flex;align-items:center;gap:10px;font:inherit;font-size:10px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;padding:11px 0 11px 18px;border:0;background:none;color:var(--ink);cursor:pointer;transition:color .5s}
+button svg{width:22px;height:10px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+button:hover{color:#fff}button:hover svg{transform:translateX(5px)}
 .m{margin:20px 0 0;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:#9a6a5e}
 .foot{position:absolute;left:4vw;bottom:30px;font-size:9px;letter-spacing:.3em;color:#3f3f3d;text-decoration:none;transition:color .6s}
 .foot:hover{color:var(--dim)}
@@ -68,7 +69,7 @@ button:hover{color:var(--ink)}
 <h1 class="names"><span>Alireza Emtiaz</span><em>&amp;</em><span>Saqar Khakdan</span></h1>
 <div class="rule" aria-hidden="true"></div>
 <p class="kick">Private Collections</p>
-<form method="post" action="/members/login"><input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" autofocus required><button type="submit">Enter</button></form>
+<form method="post" action="/members/login"><input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" autofocus required><button type="submit">Enter<svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></button></form>
 ${msg}
 <a class="foot" href="/">sa-editions.com</a>
 </section>
