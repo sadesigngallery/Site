@@ -6269,8 +6269,7 @@ if(/^#\/jewellery/.test(location.hash)&&typeof renderJewel==="function")renderJe
     document.querySelectorAll(".jsg").forEach((a,i)=>{if(a.querySelector(".lcap"))return;a.insertAdjacentHTML("beforeend",`<span class="lcap"><b>Future Fossils · ${String(i+1).padStart(2,"0")}</b><i>${(typeof L!=="undefined"&&L==="fa")?"تیراژ ۹ + ۱ نسخهٔ هنرمند (AP)":"Edition of 9 + 1 AP"}</i></span>`)});
   }
   const v=document.getElementById("view");if(v)new MutationObserver(deco).observe(v,{childList:true,subtree:false});deco();
-  /* leaving the private collections signs out; coming back asks for the password again */
-  addEventListener("pagehide",()=>{try{navigator.sendBeacon("/members/logout")}catch(_){fetch("/members/logout",{method:"POST",keepalive:true}).catch(()=>{})}});
+  /* coming back from the main site (which signs out) must not show a cached private page */
   addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
   /* piece pages: photos in a sideways slider; a tap moves to the next photo (the last one stays) */
   document.addEventListener("touchstart",e=>{const c=e.target.closest&&e.target.closest(".pccar");if(c)c.classList.add("pcused")},{passive:true});

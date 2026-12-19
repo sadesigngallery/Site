@@ -25,9 +25,9 @@ function cookieOf(req) {
   const c = (req.headers.get("Cookie") || "").split(/;\s*/).find((x) => x.startsWith(COOKIE + "="));
   return c ? c.slice(COOKIE.length + 1) : "";
 }
-// Session cookie: no Max-Age, so it ends with the browser session. The page also signs out
-// as soon as the visitor leaves the private collections (see /members/logout), so coming
-// back always asks for the password again.
+// Session cookie: no Max-Age, so it ends with the browser session. Reloading the private pages
+// keeps the visitor in; landing on the main site calls /members/logout, so coming back from
+// the main site asks for the password again.
 const setCookie = (t) => `${COOKIE}=${t}; Path=/; HttpOnly; Secure; SameSite=Lax`;
 const clearCookie = `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
 

@@ -5980,5 +5980,7 @@ const v=document.getElementById("view"); if(v&&window.MutationObserver) new Muta
 addEventListener("hashchange",sched); sched();
 })();
 </script>
+<script>/* leaving the private collections: landing on the main site signs out of them */
+(function(){try{if(/(^|\.)sa-editions\.com$/.test(location.hostname)){if(navigator.sendBeacon)navigator.sendBeacon("/members/logout");else fetch("/members/logout",{method:"POST",keepalive:true})}}catch(_){}})();</script>
 </body>
 </html>
