@@ -6158,6 +6158,14 @@ body.a3 main.jp .pccar,body.a3 main.jp .pctrack{direction:ltr}
 body.a3.jpdkb main.jp{padding-bottom:0!important}
 body.a3.jpdkb footer,body.a3.jpdkb footer *{background:var(--jpt,#1c1d1f)!important}
 body.a3.jpdkb footer{box-shadow:0 0 0 100vmax var(--jpt,#1c1d1f)!important}
+/* pieces ending on a dark photo: the footer lines sit on the photo, the page ends at its edge */
+body.a3.jpdkb footer{position:relative;z-index:2;margin-top:-104px!important;padding:0!important;min-height:0!important;border:0!important}
+body.a3.jpdkb footer,body.a3.jpdkb footer *{background:transparent!important}
+body.a3.jpdkb footer{box-shadow:none!important}
+body.a3.jpdkb .pcfoot{padding:0 20px 30px!important}
+body.a3.jpdkb .pcfoot,body.a3.jpdkb .pcfoot a{color:rgba(216,216,211,.7)!important}
+body.a3.jpdkb main.jp .jpband.jpdark:last-child{margin-bottom:0}
+html:has(body.a3.jpdkb){background:var(--jpt,#111)!important}
 </style>
 <script id="v-ffc">/* Future Fossils laid out from the 2026 jewellery catalogue: one page per piece, its catalogue photos in catalogue order */
 (function(){if(typeof JSINGLE==="undefined"||typeof IMG==="undefined")return;
