@@ -38,7 +38,7 @@ function loginPage(state) {
 :root{color-scheme:dark;--ink:#d8d8d3;--dim:#6f6f6b}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:"IBM Plex Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100%;overflow-x:hidden}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100%;overflow-x:hidden}
 .art{position:relative;order:2;min-height:100vh;overflow:hidden;background:#000}
 .art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.82);transform:scale(1.04);animation:art 3.4s ease-out both}
 .art::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,transparent 70%,rgba(0,0,0,.6));pointer-events:none}
@@ -60,7 +60,7 @@ button:hover{color:#fff}button:hover svg{transform:translateX(5px)}
 .foot{position:absolute;left:8vw;bottom:30px;font-size:9px;letter-spacing:.3em;color:#3f3f3d;text-decoration:none;transition:color .6s}
 .foot:hover{color:var(--dim)}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
-@media(max-width:760px){.wrap{grid-template-columns:1fr}.art{order:1;min-height:0;height:56vh}.art::after{background:linear-gradient(transparent 55%,#000)}.side{order:2;padding:6px 28px 40px}.foot{position:static;margin-top:64px;align-self:flex-start}.rule{margin:28px 0 18px}form{margin-top:40px}}
+@media(max-width:760px){.side{padding:10vh 18px 80px 22px}.names{font-size:clamp(19px,5.6vw,26px)}.names em{margin:.4em 0 .35em}.rule{margin:24px 0 16px;width:32px}.kick{font-size:8px;letter-spacing:.34em}form{margin-top:38px;flex-wrap:wrap;border-bottom:0}input{flex-basis:100%;font-size:16px;border-bottom:1px solid #2c2c2a}input:focus{border-color:#8f8f8b}button{padding:16px 0 4px}.names span{white-space:nowrap}.m{font-size:8px}.foot{left:22px;bottom:24px;font-size:8px}.art::after{background:linear-gradient(270deg,transparent 75%,rgba(0,0,0,.5))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div class="wrap">
