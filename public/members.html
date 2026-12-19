@@ -6239,6 +6239,9 @@ html body.a3.ffbg main.ff .ffdk .lcap i{color:#8f8f8b!important}</style>
     document.querySelectorAll(".jsg").forEach((a,i)=>{if(a.querySelector(".lcap"))return;a.insertAdjacentHTML("beforeend",`<span class="lcap"><b>Future Fossils · ${String(i+1).padStart(2,"0")}</b><i>${(typeof L!=="undefined"&&L==="fa")?"تیراژ ۹ نسخه":"Edition of 9"}</i></span>`)});
   }
   const v=document.getElementById("view");if(v)new MutationObserver(deco).observe(v,{childList:true,subtree:false});deco();
+  /* leaving the private collections signs out; coming back asks for the password again */
+  addEventListener("pagehide",()=>{try{navigator.sendBeacon("/members/logout")}catch(_){fetch("/members/logout",{method:"POST",keepalive:true}).catch(()=>{})}});
+  addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
   /* piece pages: photos in a sideways slider; a tap moves to the next photo (the last one stays) */
   setInterval(()=>{document.querySelectorAll(".pccar:not(.pcused) .pctrack").forEach(tr=>{if(tr.children.length<2||tr.scrollLeft>2||document.hidden)return;const r=tr.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;pcGlide(tr,Math.min(90,tr.clientWidth*.08),700);setTimeout(()=>{if(!tr.parentElement.classList.contains("pcused"))pcGlide(tr,0,700)},900)})},4200);
   document.addEventListener("touchstart",e=>{const c=e.target.closest&&e.target.closest(".pccar");if(c)c.classList.add("pcused")},{passive:true});

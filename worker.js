@@ -4,11 +4,10 @@
 //
 // The password is never in this repository: it is the Worker secret MEMBERS_PASSWORD, set by
 // the owner in the Cloudflare dashboard (Workers & Pages > site > Settings > Variables and Secrets).
-// A device that entered it keeps a cookie (an HMAC of the password, so changing the password signs
-// every device out). The cookie is renewed on each visit, so a device stays signed in.
+// Entering it sets a session cookie (an HMAC of the password). Leaving the private collections
+// signs the visitor out, so the password is asked for again on every return.
 
 const COOKIE = "sa_members";
-const KEEP = 400 * 24 * 3600; // browsers cap cookies at about 400 days; renewed on every visit
 
 const enc = new TextEncoder();
 async function tokenOf(password) {
@@ -26,7 +25,11 @@ function cookieOf(req) {
   const c = (req.headers.get("Cookie") || "").split(/;\s*/).find((x) => x.startsWith(COOKIE + "="));
   return c ? c.slice(COOKIE.length + 1) : "";
 }
-const setCookie = (t) => `${COOKIE}=${t}; Path=/; Max-Age=${KEEP}; HttpOnly; Secure; SameSite=Lax`;
+// Session cookie: no Max-Age, so it ends with the browser session. The page also signs out
+// as soon as the visitor leaves the private collections (see /members/logout), so coming
+// back always asks for the password again.
+const setCookie = (t) => `${COOKIE}=${t}; Path=/; HttpOnly; Secure; SameSite=Lax`;
+const clearCookie = `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
 
 function loginPage(state) {
   const msg = state === "wrong" ? `<p class="m">Incorrect password</p>`
@@ -101,6 +104,10 @@ export default {
     const password = env.MEMBERS_PASSWORD;
     if (!password) return loginPage("unset");
     const want = await tokenOf(password);
+
+    if (p === "/members/logout") {
+      return new Response(null, { status: 204, headers: { "Set-Cookie": clearCookie, "Cache-Control": "no-store" } });
+    }
 
     if (p === "/members/login") {
       if (req.method === "POST") {
