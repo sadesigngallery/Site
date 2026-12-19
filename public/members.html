@@ -5983,6 +5983,9 @@ body.a3:not(.ffbg) .bar .mark,body.a3:not(.ffbg) .pcwm{color:#cfcfca!important}
 body.a3:not(.ffbg) main p,body.a3:not(.ffbg) main li{color:#a3a39e}
 body.a3 .lcap.lw em,body.a3 .pcart b,body.a3 main.lovep h1.lpt{color:#d8d8d3!important}
 body.a3 .a3t span{color:#d8d8d3!important}
+body.a3 .ov.menu .mlist a.pcsam{margin-top:26px;display:flex;align-items:baseline;gap:8px;opacity:.75}
+body.a3 .ov.menu .mlist a.pcsam span{color:#8f8f8b!important;font-size:.95rem}
+body.a3 .ov.menu .mlist a.pcsam i{font-style:normal;font-size:.8rem;color:#8f8f8b}
 </style>
 <script>
 (function(){
@@ -6004,7 +6007,6 @@ body.a3 .a3t span{color:#d8d8d3!important}
     const mk=document.querySelector(".bar .mark");
     if(mk&&!mk.querySelector(".pcwm")){mk.setAttribute("aria-label",AN);mk.insertAdjacentHTML("beforeend",'<span class="pcwm"><b>Alireza Emtiaz</b><b class="amp">&amp;</b><b>Saqar Khakdan</b></span>')}
     const bar=document.querySelector(".bar .bar-in");
-    if(bar&&!bar.querySelector(".pcsa"))bar.insertAdjacentHTML("beforeend",'<a class="pcsa" href="https://sa-editions.com/">sa-editions.com<span aria-hidden="true"> \u2197</span></a>');
     document.body.classList.toggle("pchome",!!document.querySelector("#view main.a3home"));
     const ft=document.getElementById("foot");
     if(ft&&!ft.querySelector(".pcfoot"))ft.insertAdjacentHTML("beforeend",'<div class="pcfoot" dir="ltr"><span>© 2026 Alireza Emtiaz &amp; Saqar Khakdan</span><a href="https://sa-editions.com/">sa-editions.com</a></div>');
@@ -6017,6 +6019,9 @@ body.a3 .a3t span{color:#d8d8d3!important}
   const soft=()=>{if(document.body.classList.contains("ffbg"))return;document.querySelectorAll(".bar [style*='255, 255, 255'],#left [style*='255, 255, 255'],.bar[style*='255, 255, 255']").forEach(e=>{if(/color:\s*rgb\(255, 255, 255\)/.test(e.getAttribute("style")||""))e.style.setProperty("color","#cfcfca","important")})};
   const hb=document.querySelector(".bar"),lf=document.getElementById("left");
   [hb,lf].forEach(n=>n&&new MutationObserver(soft).observe(n,{attributes:true,attributeFilter:["style"],subtree:true,childList:true}));soft();
+  /* link back to Sa: last item of the menu */
+  const ov=document.getElementById("ov");
+  if(ov)new MutationObserver(()=>{const l=ov.querySelector("nav.mlist");if(l&&!l.querySelector(".pcsam"))l.insertAdjacentHTML("beforeend",'<a class="pcsam" href="https://sa-editions.com/"><span>Sa Editions</span><i aria-hidden="true">\u2197</i></a>')}).observe(ov,{childList:true,subtree:true});
 })();
 </script>
 </body>
