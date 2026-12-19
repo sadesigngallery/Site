@@ -5404,7 +5404,7 @@ function renderAbout(){
 }
 
 /* ---------- jewellery (black) ---------- */
-const JSINGLE=["j39","j42","j19","j77a","j77b","jn1","jn2","jn3"];
+const JSINGLE=["j39","j42","j19","j77a","j77b","jn1","jn3"];
 function renderJewel(){
   onIndex=false; const T_=t(); document.body.classList.add("jw");
   const all=JSINGLE.concat(JEWEL.filter(k=>!JSINGLE.includes(k))), imgs=all.map(k=>IMG[k]);
@@ -6010,6 +6010,27 @@ body.a3 main.pcabout .pcart figcaption,body.a3 main.pcabout .pcart b,body.a3 mai
 body.a3 main.pcabout .pcart{border-top:1px solid #1b1b1b!important}
 body.a3 main.ff .fftext{max-width:620px;margin:26px auto 0;padding:0 24px;text-align:center;font-size:14px;line-height:1.85;color:#4a4a48!important}
 body.a3 main.ff .fftext[dir=rtl]{font-size:15px}
+/* Future Fossils piece page */
+body.a3 main.ff.jp{max-width:none!important;padding:0 0 70px!important}
+body.a3 main.jp .jpback{margin:10px 0 0;text-align:center}
+body.a3 main.jp .jpback a{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#555!important;text-decoration:none;border-bottom:1px solid #9a9a9a;padding-bottom:3px}
+body.a3 main.jp .jphero{margin:34px auto 0;max-width:1000px;padding:0 24px}
+body.a3 main.jp .jphero img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+body.a3 main.jp .jpband{margin:34px 0 0;width:100vw;margin-left:calc(50% - 50vw);display:flex;justify-content:center}
+body.a3 main.jp .jpband img{width:100%;max-width:1400px;height:auto;display:block}
+body.a3 main.jp .jpband.jpx img{max-width:820px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+body.a3 main.jp .jpx{margin-top:64px}
+body.a3 main.jp .jphead{text-align:center;margin:44px auto 0;padding:0 24px}
+body.a3 main.jp .jpkick{margin:0;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:#555}
+body.a3 main.jp .jpnum{margin:10px 0 0;font-size:clamp(56px,8vw,104px);font-weight:200;letter-spacing:.06em;line-height:1;color:#111}
+body.a3 main.jp .jpby{margin:16px 0 0;font-size:12px;letter-spacing:.16em;color:#555}
+body.a3 main.jp .jpspec{max-width:520px;margin:64px auto 0;padding:0 24px;border-top:1px solid #bfc0c4}
+body.a3 main.jp .jpspec div{display:flex;gap:24px;padding:14px 0;border-bottom:1px solid #bfc0c4;font-size:13px}
+body.a3 main.jp .jpspec dt{width:120px;flex:none;color:#666}
+body.a3 main.jp .jpspec dd{margin:0;color:#111}
+body.a3 main.jp .jpnav{display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:56px auto 0;padding:0 24px}
+body.a3 main.jp .jpnav a{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#333!important;text-decoration:none}
+body.a3 main.jp .jpnav a:hover{color:#000!important}
 </style>
 <script>
 (function(){
@@ -6051,6 +6072,16 @@ body.a3 main.ff .fftext[dir=rtl]{font-size:15px}
     const ft=document.getElementById("foot");
     if(ft&&!ft.querySelector(".pcfoot"))ft.insertAdjacentHTML("beforeend",'<div class="pcfoot" dir="ltr"><span>© 2026 Alireza Emtiaz &amp; Saqar Khakdan</span><a href="https://sa-editions.com/">sa-editions.com</a></div>');
     document.body.classList.toggle("ffbg",!!document.querySelector("#view main.ff"));
+    /* Future Fossils: each piece opens its own page (no slideshow) */
+    {const FFX={2:["jn2"]},DARK={jn3:"#1c1d1f",jn2:"linear-gradient(#0b0c10,#18181c)"};
+     const ff=document.querySelector("#view main.ff");
+     if(ff&&!ff.dataset.jw){ff.dataset.jw="1";ff.querySelectorAll(".jsg").forEach(a=>{a.setAttribute("href","#/jewellery/"+a.dataset.j);a.onclick=e=>{e.preventDefault();location.hash="#/jewellery/"+a.dataset.j}})}
+     const m=location.hash.match(/^#\/jewellery\/(\d+)/);
+     if(ff&&m&&!ff.classList.contains("jp")&&typeof JSINGLE!=="undefined"){const n=+m[1],k=JSINGLE[n];if(k){const fa=(typeof L!=="undefined"&&L==="fa"),num=String(n+1).padStart(2,"0"),N=JSINGLE.length;
+       const img=(key,cls)=>DARK[key]?`<figure class="jpband ${cls||""}" style="background:${DARK[key]}"><img src="${IMG[key]}" alt=""></figure>`:`<figure class="jphero ${cls||""}"><img src="${IMG[key]}" alt=""></figure>`;
+       ff.classList.add("jp");
+       ff.innerHTML=`<p class="jpback"><a href="#/jewellery">\u2190 Future Fossils</a></p>${img(k,"jpmain")}<header class="jphead"><p class="jpkick">Future Fossils</p><h1 class="jpnum">${num}</h1><p class="jpby">Alireza Emtiaz &amp; Saqar Khakdan</p></header>${(FFX[n]||[]).map(x=>img(x,"jpx")).join("")}<dl class="jpspec"><div><dt>${fa?"مجموعه":"Collection"}</dt><dd>Future Fossils</dd></div><div><dt>${fa?"هنرمندان":"Artists"}</dt><dd dir="ltr">Alireza Emtiaz &amp; Saqar Khakdan</dd></div></dl><nav class="jpnav">${n>0?`<a href="#/jewellery/${n-1}">\u2190 ${String(n).padStart(2,"0")}</a>`:"<span></span>"}<a href="#/jewellery">${fa?"همهٔ قطعه‌ها":"All pieces"}</a>${n<N-1?`<a href="#/jewellery/${n+1}">${String(n+2).padStart(2,"0")} \u2192</a>`:"<span></span>"}</nav>`;
+       scrollTo(0,0)}}}
     {const ff=document.querySelector("#view main.ff"),ph=ff&&ff.querySelector("p.phil");if(ph&&!ff.querySelector(".fftext")){const fa=(typeof L!=="undefined"&&L==="fa");ph.insertAdjacentHTML("afterend",fa?'<p class="fftext" dir="rtl">«فسیل‌های آینده» جایی میان استخوان، حشره و معماری ایستاده‌اند؛ گویی بقایای جانداری‌اند که هنوز زاده نشده است. پتینهٔ سبزآبی همچون زنگار زمان بر آن‌ها نشسته و لبه‌های طلایی‌شان رو به آینده دارد. ارگانیک در ظاهر و شکل‌گرفته با مدل‌سازی دیجیتال، هر قطعه مجسمه‌ای است برای بدن: نه فقط برای دیده شدن، که برای حس کردن و پوشیدن.</p>':'<p class="fftext">Future Fossils sit somewhere between bone, insect and architecture, like the remains of a creature that has not yet existed. A blue-green patina settles on them as the residue of time, while their gilded edges point forward. Organic in appearance and shaped through digital modelling, each piece is a sculpture made for the body: not only to be seen, but to be felt and worn.</p>')}}
     document.querySelectorAll(".jsg").forEach(a=>{const m=(a.querySelector("img")||{}).getAttribute?.("src")||"";if(/\/jn2\./.test(m))a.classList.add("jdark","jd2");if(/\/jn3\./.test(m))a.classList.add("jdark","jd3")});
     document.querySelectorAll(".jsg").forEach((a,i)=>{if(a.querySelector(".lcap"))return;a.insertAdjacentHTML("beforeend",`<span class="lcap"><b>Future Fossils · ${String(i+1).padStart(2,"0")}</b><i>Alireza Emtiaz &amp; Saqar Khakdan</i></span>`)});
