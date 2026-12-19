@@ -49,16 +49,19 @@ form{margin-top:64px;display:flex;flex-direction:column;align-items:center;width
 input{width:100%;text-align:center;font:inherit;font-size:16px;font-weight:300;letter-spacing:.3em;padding:11px 0;border:0;border-bottom:1px solid #2c2c2a;background:none;color:var(--ink);outline:none;transition:border-color .8s}
 input:focus{border-color:#8f8f8b}
 input::placeholder{color:#4f4f4c;letter-spacing:.44em;text-transform:uppercase;font-size:9px}
-button{display:flex;align-items:center;gap:10px;font:inherit;font-size:10px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;padding:20px 0 4px;border:0;background:none;color:var(--ink);cursor:pointer;transition:color .5s}
-button svg{width:22px;height:10px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-button:hover{color:#fff}button:hover svg{transform:translateX(5px)}
+form button{display:flex;align-items:center;gap:10px;font:inherit;font-size:10px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;padding:20px 0 4px;border:0;background:none;color:var(--ink);cursor:pointer;transition:color .5s}
+form button svg{width:22px;height:10px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+form button:hover{color:#fff}form button:hover svg{transform:translateX(5px)}
 .m{margin:20px 0 0;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:#9a6a5e}
-.foot{position:fixed;left:0;right:0;width:max-content;margin:auto;bottom:30px;font-size:9px;letter-spacing:.3em;color:#3f3f3d;text-decoration:none;transition:color .6s}
+.foot{position:fixed;left:0;right:0;width:max-content;margin:auto;bottom:26px;font-size:9px;letter-spacing:.3em;color:#3f3f3d;text-decoration:none;transition:color .6s}
 .foot:hover{color:var(--dim)}
-.dots{position:fixed;left:0;right:0;margin:auto;top:30px;z-index:5;width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;animation:in 1.6s ease-out both}
-.dots svg{width:18px;height:26px;display:block;margin:auto;overflow:visible}
-.dots circle{transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
-.dots:hover circle:nth-child(1){transform:translateY(-3px)}.dots:hover circle:nth-child(3){transform:translateY(3px)}
+.dots{position:fixed;left:0;right:0;bottom:64px;margin:0 auto;z-index:5;width:56px;height:56px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;animation:in 1.6s 1.4s ease-out both}
+.dots svg{width:26px;height:36px;display:block;overflow:visible}
+.dots circle{transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.2,.8,.2,1);animation:dot 2.4s ease-in-out infinite}
+.dots circle:nth-child(2){animation-delay:.3s}.dots circle:nth-child(3){animation-delay:.6s}
+@keyframes dot{0%,60%,100%{opacity:.35}30%{opacity:1}}
+.dots:hover circle{animation-play-state:paused;opacity:1}
+.dots[aria-expanded=true] circle{animation:none;opacity:1}
 .dots[aria-expanded=true] circle:nth-child(1){transform:translateY(15px)}.dots[aria-expanded=true] circle:nth-child(3){transform:translateY(-15px)}
 .menu{position:fixed;inset:0;z-index:4;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 8vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .6s}
 .menu.on{opacity:1;pointer-events:auto}
@@ -66,7 +69,7 @@ button:hover{color:#fff}button:hover svg{transform:translateX(5px)}
 .menu a:hover{color:#fff}
 .menu a.sa{margin-top:38px;font-size:12px;letter-spacing:.3em;color:var(--dim)}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
-@media(max-width:760px){.side{padding:14vh 24px}.names{font-size:clamp(24px,7vw,32px)}.kick{letter-spacing:.38em}form{margin-top:46px}.dots{top:20px}}
+@media(max-width:760px){.side{padding:14vh 24px}.names{font-size:clamp(24px,7vw,32px)}.kick{letter-spacing:.38em}form{margin-top:46px}.dots{bottom:58px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <button class="dots" type="button" aria-label="Menu" aria-expanded="false" onclick="var m=document.getElementById('mn'),o=m.classList.toggle('on');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 30 44" fill="currentColor"><circle cx="15" cy="7" r="4.05"/><circle cx="15" cy="22" r="4.05"/><circle cx="15" cy="37" r="4.05"/></svg></button>
