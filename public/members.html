@@ -4602,7 +4602,7 @@ async function drawCert(x,d){
   return cv}
 /* App 3 landing */
 function renderApp3Home(){onIndex=false;document.body.classList.add("home");const T_=t();
-  view.innerHTML=`<main class="page a3home"><a class="a3t a3love" href="#/sculpture"><img src="${IMG[LS[0].imgs[0]]}" alt=""><span>${LOVEN[L]||LOVEN.en}</span></a><a class="a3t a3ff" href="#/jewellery"><img src="${IMG[JSINGLE[0]]}" alt=""><span>${FFC[L]||FFC.en}</span></a></main>`;
+  view.innerHTML=`<main class="page a3home"><a class="a3t a3love" href="#/sculpture"><img src="${IMG[LS[0].imgs[0]]}" alt=""><span>${LOVEN[L]||LOVEN.en}</span></a><a class="a3t a3ff" href="#/jewellery"><img src="${IMG.jn3||IMG[JSINGLE[0]]}" alt=""><span>${FFC[L]||FFC.en}</span></a></main>`;
   left.innerHTML=menuBtn();rail.style.display="none"}
 /* film: sample the frame behind the menu and the icons so the type stays legible */
 function vSample(v){const vd=v.querySelector("video");if(!vd||v._smpT)return;const c=document.createElement("canvas");c.width=c.height=16;const g=c.getContext("2d",{willReadFrequently:true});
@@ -5902,7 +5902,7 @@ body.a3.ffbg .jsg img{background:#d6d7db!important;box-shadow:none!important;-we
 /* dark jewellery photos: full-width bands in their own background */
 body.a3 .jsg.jdark{grid-column:1/-1;width:100vw;margin-left:calc(50% - 50vw);padding:0 0 36px;color:#fff!important}
 body.a3 .jsg.jd2{background:linear-gradient(#0b0c10,#18181c)}
-body.a3 .jsg.jd3{background:#1c1d1f}
+body.a3 .jsg.jd3{background:#1c1d1f;margin-top:-44px!important}
 body.a3.ffbg .jsg.jdark img{background:none!important;-webkit-mask-image:none!important;mask-image:none!important;margin:0 auto;width:100%!important}
 body.a3.ffbg .jsg.jd2 img{max-width:min(100%,860px)!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent)!important;mask-composite:intersect!important}
 @media(min-width:800px){body.a3 .jsingles .jsg:nth-child(4){grid-row:span 2}}
