@@ -6123,11 +6123,17 @@ body.a3 main.jp .pcnext{top:calc(50% - 42px)!important}
 body.a3 main.jp .jpspec{border-top:0!important}
 body.a3 main.jp .jpspec div:last-child{border-bottom:0!important}
 body.a3 main.lovejp .jpnav a[style]:hover{filter:brightness(1.2)}
+/* slider: no arrow, no border; a gentle peek shows there is more */
+body.a3 main.jp .pccar{border:0!important;outline:0!important}
+body.a3 main.jp .pcnext{display:none!important}
+body.a3 main.jp .pcs{cursor:pointer!important}
+body.a3 main.jp .pcdots i{transition:opacity .6s,transform .6s}
+body.a3 main.jp .pcdots i.on{transform:scale(1.4)}
 </style>
 <script>
 (function(){
   const up=s=>s?s.charAt(0).toUpperCase()+s.slice(1):"";
-  window.pcCar=list=>`<div class="pccar"><div class="pctrack">${list.map(o=>`<figure class="pcs ${o.cls||""}"${o.bg?` style="background:${o.bg}"`:""}><img src="${o.src}" alt="" draggable="false"></figure>`).join("")}</div>${list.length>1?`<button type="button" class="pcnext" aria-label="Next photo"><svg viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 6l12 18L6 42"/></svg></button><p class="pcdots" aria-hidden="true">${list.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</p>`:""}</div>`;
+  window.pcCar=list=>`<div class="pccar"><div class="pctrack">${list.map(o=>`<figure class="pcs ${o.cls||""}"${o.bg?` style="background:${o.bg}"`:""}><img src="${o.src}" alt="" draggable="false"></figure>`).join("")}</div>${list.length>1?`<p class="pcdots" aria-hidden="true">${list.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</p>`:""}</div>`;
 
   function deco(){
     const h=document.querySelector(".a3home");
@@ -6201,8 +6207,11 @@ body.a3 main.lovejp .jpnav a[style]:hover{filter:brightness(1.2)}
   }
   const v=document.getElementById("view");if(v)new MutationObserver(deco).observe(v,{childList:true,subtree:false});deco();
   /* piece pages: photos in a sideways slider; a tap moves to the next photo (the last one stays) */
-  document.addEventListener("click",e=>{const nb=e.target.closest&&e.target.closest(".pcnext");let im=e.target.closest&&e.target.closest(".pccar .pcs");if(nb){const t=nb.parentElement.querySelector(".pctrack");im=t.children[Math.round(t.scrollLeft/t.clientWidth)]}if(!im)return;const tr=im.parentElement,all=[...tr.children],i=all.indexOf(im),car=tr.parentElement;if(i<0||all.length<2)return;e.preventDefault();let d=+(car.dataset.dir||1);if(i>=all.length-1)d=-1;else if(i<=0)d=1;car.dataset.dir=d;tr.scrollTo({left:all[i+d].offsetLeft,behavior:"smooth"})});
-  document.addEventListener("scroll",e=>{const tr=e.target;if(!tr.classList||!tr.classList.contains("pctrack"))return;const i=Math.round(tr.scrollLeft/tr.clientWidth);tr.parentElement.querySelectorAll(".pcdots i").forEach((d,k)=>d.classList.toggle("on",k===i));{const car=tr.parentElement,n=tr.children.length;let d=+(car.dataset.dir||1);if(i>=n-1)d=-1;else if(i<=0)d=1;car.dataset.dir=d;car.classList.toggle("rev",d<0)}const sl=tr.children[i];tr.parentElement.classList.toggle("ondark",!!(sl&&sl.style.background)||!!tr.closest(".lovejp"))},true);
+  setInterval(()=>{document.querySelectorAll(".pccar:not(.pcused) .pctrack").forEach(tr=>{if(tr.children.length<2||tr.scrollLeft>2||document.hidden)return;const r=tr.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;pcGlide(tr,Math.min(90,tr.clientWidth*.08),700);setTimeout(()=>{if(!tr.parentElement.classList.contains("pcused"))pcGlide(tr,0,700)},900)})},4200);
+  document.addEventListener("touchstart",e=>{const c=e.target.closest&&e.target.closest(".pccar");if(c)c.classList.add("pcused")},{passive:true});
+  window.pcGlide=(tr,to,ms)=>{const from=tr.scrollLeft,t0=performance.now();ms=ms||1200;tr.style.scrollSnapType="none";tr._gl=(tr._gl||0)+1;const id=tr._gl;const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;const step=now=>{if(tr._gl!==id)return;const k=Math.min(1,(now-t0)/ms);tr.scrollLeft=from+(to-from)*ease(k);if(k<1)requestAnimationFrame(step);else tr.style.scrollSnapType=""};requestAnimationFrame(step)};
+  document.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest(".pccar .pcs");if(!im)return;const tr=im.parentElement,all=[...tr.children],car=tr.parentElement;if(all.length<2)return;e.preventDefault();car.classList.add("pcused");const i=Math.round(tr.scrollLeft/tr.clientWidth);let d=+(car.dataset.dir||1);if(i>=all.length-1)d=-1;else if(i<=0)d=1;car.dataset.dir=d;pcGlide(tr,all[i+d].offsetLeft,1300)});
+  document.addEventListener("scroll",e=>{const tr=e.target;if(!tr.classList||!tr.classList.contains("pctrack"))return;const i=Math.round(tr.scrollLeft/tr.clientWidth);tr.parentElement.querySelectorAll(".pcdots i").forEach((d,k)=>d.classList.toggle("on",k===i));{const car=tr.parentElement,n=tr.children.length;let d=+(car.dataset.dir||1);if(i>=n-1)d=-1;else if(i<=0)d=1;car.dataset.dir=d;car.classList.toggle("pcrev",d<0)}const sl=tr.children[i];tr.parentElement.classList.toggle("ondark",!!(sl&&sl.style.background)||!!tr.closest(".lovejp"))},true);
   /* softer ink: the app paints header text pure white inline; tone it down */
   const soft=()=>{if(document.body.classList.contains("ffbg"))return;document.querySelectorAll(".bar [style*='255, 255, 255'],#left [style*='255, 255, 255'],.bar[style*='255, 255, 255']").forEach(e=>{if(/color:\s*rgb\(255, 255, 255\)/.test(e.getAttribute("style")||""))e.style.setProperty("color","#cfcfca","important")})};
   const hb=document.querySelector(".bar"),lf=document.getElementById("left");
