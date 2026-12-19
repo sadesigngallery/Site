@@ -6152,6 +6152,7 @@ const pd=p=>String(p).padStart(3,"0");window.FFG={};window.FFD={};JSINGLE.length
 const TS={"4":"t004s.b3dd3595.webp","11":"t011s.7f4faa5a.webp","15":"t015s.40fd0d82.webp","32":"t032s.338fb8fe.webp","40":"t040s.0201c220.webp"};
 G.forEach((g,i)=>{const h=H[i],t="fft"+h;IMG[t]=B+(TS[h]||("t"+pd(h)+".webp"+V));JSINGLE.push(t);
  FFG[t]=[h].concat(g.filter(p=>p!==h)).map(p=>{const k="ffp"+p;IMG[k]=B+"p"+pd(p)+".webp"+V;if(D[p])FFD[k]=D[p];return k})});
+{const J=JSINGLE.slice(),top=[28,30],end=[21,23],ord=top.concat(J.map((_,i)=>i).filter(i=>!top.includes(i)&&!end.includes(i))).concat(end);JSINGLE.length=0;ord.forEach(i=>{if(J[i])JSINGLE.push(J[i])})}
 if(/^#\/jewellery/.test(location.hash)&&typeof renderJewel==="function")renderJewel();
 })();</script>
 <style id="v-ffc-css">html body.a3 main.ff.jp .pctrack .pcs img{max-height:88vh!important;width:auto!important;max-width:100vw!important}</style>
