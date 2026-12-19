@@ -5950,7 +5950,7 @@ body.a3 .pcart b{display:block;font-weight:400;font-size:14px;letter-spacing:.3e
 body.a3 .pcart small{display:block;margin-top:6px;font-size:13px;color:#bbb}
 body.a3 .pcart i{display:block;margin-top:8px;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8a8a8a}
 body.a3 .pcart p{margin:16px 0 0;font-size:14px;line-height:1.75;color:#c4c4c4;text-align:center}
-body.a3 #homebar .hbr{display:none!important}
+body.a3 #homebar #searchB2,body.a3 #homebar #bag{display:none!important}
 body.a3 .pcwm{font-size:14px!important;letter-spacing:.34em!important;font-weight:400!important}
 @media(max-width:640px){body.a3 .pcwm{font-size:11px!important;letter-spacing:.28em!important}}
 body.a3 .pcart .pckick{margin:0 0 40px;font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:#fff}
@@ -5973,6 +5973,11 @@ body.a3 .lcap.lw i{display:block;margin-top:10px;font-style:normal;font-size:12p
 body.a3 .lcap.lw i:empty{display:none}
 body.a3 .lcap.lw u{margin-top:30px;text-decoration:none;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#fff;padding-bottom:5px;border-bottom:1px solid #fff}
 @media(max-width:760px){body.a3 main.lovec .lcell,body.a3 main.lovec .lcell:nth-child(even){grid-template-columns:1fr;padding:56px 0!important;gap:22px}body.a3 main.lovec .lcell:nth-child(even) img{order:0}body.a3 .lcap.lw .lnum{font-size:56px}}
+/* link back to Sa (landing only) */
+body.a3 .pcsa{display:none;position:absolute;right:40px;top:54px;font-size:10px;letter-spacing:.24em;color:#9a9a9a!important;text-decoration:none;text-transform:lowercase;z-index:5}
+body.a3.pchome .pcsa{display:block}
+body.a3 .pcsa:hover{color:#fff!important}
+@media(max-width:640px){body.a3 .pcsa{right:18px;top:46px;font-size:9px;letter-spacing:.16em}}
 </style>
 <script>
 (function(){
@@ -5993,6 +5998,9 @@ body.a3 .lcap.lw u{margin-top:30px;text-decoration:none;font-size:10px;letter-sp
     if(document.title!==AN+" · Private Collections")document.title=AN+" · Private Collections";
     const mk=document.querySelector(".bar .mark");
     if(mk&&!mk.querySelector(".pcwm")){mk.setAttribute("aria-label",AN);mk.insertAdjacentHTML("beforeend",'<span class="pcwm"><b>Alireza Emtiaz</b><b class="amp">&amp;</b><b>Saqar Khakdan</b></span>')}
+    const bar=document.querySelector(".bar .bar-in");
+    if(bar&&!bar.querySelector(".pcsa"))bar.insertAdjacentHTML("beforeend",'<a class="pcsa" href="https://sa-editions.com/">sa-editions.com<span aria-hidden="true"> \u2197</span></a>');
+    document.body.classList.toggle("pchome",!!document.querySelector("#view main.a3home"));
     const ft=document.getElementById("foot");
     if(ft&&!ft.querySelector(".pcfoot"))ft.insertAdjacentHTML("beforeend",'<div class="pcfoot" dir="ltr"><span>© 2026 Alireza Emtiaz &amp; Saqar Khakdan</span><a href="https://sa-editions.com/">sa-editions.com</a></div>');
     document.body.classList.toggle("ffbg",!!document.querySelector("#view main.ff"));
