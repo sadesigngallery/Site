@@ -35,39 +35,42 @@ function loginPage(state) {
 <meta name="robots" content="noindex,nofollow"><title>Alireza Emtiaz &amp; Saqar Khakdan · Private Collections</title><link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200;300;400&display=swap">
 <style>
-:root{color-scheme:dark;--ink:#e9e9e6;--dim:#6f6f6c}
+:root{color-scheme:dark;--ink:#d8d8d3;--dim:#6f6f6b}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:"IBM Plex Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-body{overflow:hidden}
-.spot{position:fixed;left:50%;top:-30vh;width:120vmin;height:130vh;transform:translateX(-50%);pointer-events:none;background:radial-gradient(50% 60% at 50% 0%,rgba(255,255,255,.075),rgba(255,255,255,.02) 55%,transparent 75%);animation:in 3.2s ease-out both}
-main{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(40px,env(safe-area-inset-top)) 28px max(36px,env(safe-area-inset-bottom));text-align:center}
-.names{font-size:10px;letter-spacing:.46em;text-transform:uppercase;font-weight:400;padding-left:.46em;animation:in 1.8s .2s ease-out both}
-.names b{font-weight:400;margin:0 1.4em}
-.rule{width:1px;height:64px;background:linear-gradient(transparent,rgba(233,233,230,.5));margin:34px 0;animation:in 2s .6s ease-out both}
-h1{margin:0;font-weight:200;font-size:13px;letter-spacing:.62em;text-transform:uppercase;padding-left:.62em;color:var(--ink);animation:in 2s .9s ease-out both}
-form{margin-top:74px;display:flex;align-items:center;width:min(240px,100%);border-bottom:1px solid #2a2a29;transition:border-color .8s;animation:in 2s 1.3s ease-out both}
-form:focus-within{border-color:#8a8a87}
-input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:300;letter-spacing:.3em;padding:10px 0;border:0;background:none;color:var(--ink);outline:none;text-align:center}
-input::placeholder{color:#4d4d4b;letter-spacing:.44em;text-transform:uppercase;font-size:9px}
-button{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.m{margin:24px 0 0;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#9a6a5e}
-footer{position:fixed;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center}
-footer a{font-size:9px;letter-spacing:.34em;color:#4d4d4b;text-decoration:none;transition:color .6s}
-footer a:hover{color:var(--dim)}
+.wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100%}
+.art{position:relative;display:flex;align-items:center;justify-content:center;padding:8vh 6vw;border-right:1px solid #141414;overflow:hidden}
+.art img{width:min(78%,520px);height:auto;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 90%,transparent);mask-composite:intersect;animation:in 2.4s ease-out both}
+.art figcaption{position:absolute;left:34px;bottom:30px;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:#4f4f4c;animation:in 2s 1s ease-out both}
+.side{position:relative;display:flex;flex-direction:column;justify-content:center;padding:10vh 7vw}
+.names{margin:0;font-weight:200;font-size:clamp(26px,3vw,44px);line-height:1.18;letter-spacing:.06em;color:var(--ink);animation:in 1.8s .3s ease-out both}
+.names span{display:block}
+.names em{display:block;font-style:normal;font-size:.5em;color:var(--dim);margin:.35em 0}
+.kick{margin:34px 0 0;font-size:10px;letter-spacing:.46em;text-transform:uppercase;color:var(--dim);animation:in 1.8s .6s ease-out both}
+form{margin-top:58px;display:flex;align-items:center;width:min(300px,100%);border-bottom:1px solid #2c2c2a;transition:border-color .8s;animation:in 1.8s .9s ease-out both}
+form:focus-within{border-color:#8f8f8b}
+input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:300;letter-spacing:.3em;padding:11px 0;border:0;background:none;color:var(--ink);outline:none}
+input::placeholder{color:#4f4f4c;letter-spacing:.44em;text-transform:uppercase;font-size:9px}
+button{font:inherit;font-size:9px;letter-spacing:.4em;text-transform:uppercase;padding:11px 0 11px 16px;border:0;background:none;color:var(--dim);cursor:pointer;transition:color .5s}
+button:hover{color:var(--ink)}
+.m{margin:20px 0 0;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:#9a6a5e}
+.foot{position:absolute;right:34px;bottom:30px;font-size:9px;letter-spacing:.3em;color:#4f4f4c;text-decoration:none;transition:color .6s}
+.foot:hover{color:var(--dim)}
 @keyframes in{from{opacity:0}}
-@media(max-width:560px){.names b{display:block;margin:10px 0}}
+@media(max-width:760px){.wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}.art{border-right:0;border-bottom:1px solid #141414;padding:9vh 10vw 7vh}.art img{width:min(70%,340px)}.art figcaption{left:24px;bottom:18px}.side{padding:44px 28px 90px}.foot{right:auto;left:28px;bottom:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
-<div class="spot" aria-hidden="true"></div>
-<main>
-<div class="names">Alireza Emtiaz<b>&amp;</b>Saqar Khakdan</div>
-<div class="rule" aria-hidden="true"></div>
-<h1>Private Collections</h1>
-<form method="post" action="/members/login"><input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" autofocus required><button type="submit" tabindex="-1">Enter</button></form>
+<div class="wrap">
+<figure class="art" style="margin:0"><img src="/pc/entry.webp" alt="Love Seat, White"><figcaption>Love Seat &middot; White</figcaption></figure>
+<section class="side">
+<h1 class="names"><span>Alireza Emtiaz</span><em>&amp;</em><span>Saqar Khakdan</span></h1>
+<p class="kick">Private Collections</p>
+<form method="post" action="/members/login"><input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" autofocus required><button type="submit">Enter</button></form>
 ${msg}
-</main>
-<footer><a href="/">sa-editions.com</a></footer>
-</main></body></html>`;
+<a class="foot" href="/">sa-editions.com</a>
+</section>
+</div>
+</body></html>`;
   return new Response(html, {
     status: state === "unset" ? 503 : 401,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
