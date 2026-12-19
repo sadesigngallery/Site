@@ -52,6 +52,9 @@ html[lang=fa] .exlab{letter-spacing:0;font:500 .85rem var(--fa-body)}
 .exc.out .exbar i{background:#bdbdbd}
 .exgrp.out .exbig,.exgrp.out .exlab{color:#9a9a9a}
 @media (max-width:760px){.exgrp{grid-template-columns:1fr;gap:20px}.exgh{position:static;flex-direction:row;align-items:baseline;gap:14px}.exgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.exnm{flex-direction:column;gap:2px}.exnm b{font-size:1rem}}
+
+/* home film: Private Collections joins the film links; on phones it takes its own line */
+@media(max-width:640px){#idx .hvmenu{flex-wrap:wrap!important;row-gap:12px!important}#idx .hvmenu a.hvpc{flex-basis:100%;justify-content:center}}
 </style>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light only"><meta name="theme-color" content="#FFFFFF"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -3619,7 +3622,7 @@ let LVH=0;function lvh(){const d=document.createElement("div");d.style.cssText="
 function syncMark(){const l=document.querySelector(".bar .logo");if(!l)return;const c=getComputedStyle(l).backgroundColor;document.querySelectorAll(".bar .mark span,#menuB2,#searchB2,#bag,#bag0,#selcount2,.bar .back,#left .back").forEach(e=>e.style.setProperty("color",c,"important"))}
 setInterval(syncMark,250);addEventListener("hashchange",()=>setTimeout(syncMark,30));addEventListener("scroll",()=>requestAnimationFrame(syncMark),{passive:true});
 function fitTag(){const p=document.querySelector(".hvtop .intro.onfilm .tagl2"),m=document.querySelector("#idx>.hvtop .hvmenu");if(!p)return;p.style.removeProperty("font-size");
-  let tw=0;if(m){const as=[...m.querySelectorAll("a.hvt")];if(as.length){const a0=as[0].getBoundingClientRect(),a1=as[as.length-1].getBoundingClientRect();tw=a1.right-a0.left}}
+  let tw=0;if(m){const as=[...m.querySelectorAll("a.hvt:not(.hvpc)")];if(as.length){const a0=as[0].getBoundingClientRect(),a1=as[as.length-1].getBoundingClientRect();tw=a1.right-a0.left}}
   if(!tw)tw=p.clientWidth;const nat=()=>{const r=document.createRange();r.selectNodeContents(p);return r.getBoundingClientRect().width};
   let fs=parseFloat(getComputedStyle(p).fontSize),w=nat();if(!w)return;for(let i=0;i<6;i++){fs=fs*tw/w;p.style.setProperty("font-size",fs.toFixed(2)+"px","important");w=nat();if(Math.abs(w-tw)<1)break}}
 addEventListener("load",()=>setTimeout(fitTag,300));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(fitTag,50));
@@ -3949,8 +3952,8 @@ function hideIntro(){const it=$("#intro");if(!it)return;if(location.hash.replace
   setTimeout(()=>scrollTo(0,0),30);it.classList.remove("on");document.documentElement.classList.remove("introon");setTimeout(()=>{introOn=false},900)}
 /* full-screen film at the top of the index, with the menu over it */
 function hvMenuHTML(T_){
-  return (APP===3?[[LOVEN[L]||LOVEN.en,"#/sculpture"],[FFC[L]||FFC.en,"#/jewellery"]]:[[HOMEL.w[L]||HOMEL.w.en,"go:dining"],[HOMEL.p[L]||HOMEL.p.en,"go:piano"],[HOMEL.a[L]||HOMEL.a.en,"#/sets"],[HOMEL.s[L]||HOMEL.s.en,"#/subjects"]])
-   .map(([l,h_])=>h_.startsWith("go:")?`<a class="hvt" href="#/c/${h_.slice(3)}" data-go="${h_.slice(3)}"><span>${l}</span></a>`:`<a class="hvt" href="${h_}"><span>${l}</span></a>`).join("")}
+  return (APP===3?[[LOVEN[L]||LOVEN.en,"#/sculpture"],[FFC[L]||FFC.en,"#/jewellery"]]:[[HOMEL.w[L]||HOMEL.w.en,"go:dining"],[HOMEL.p[L]||HOMEL.p.en,"go:piano"],[HOMEL.a[L]||HOMEL.a.en,"#/sets"],[HOMEL.s[L]||HOMEL.s.en,"#/subjects"],[PRIVN[L]||PRIVN.en,"/members"]])
+   .map(([l,h_])=>h_.startsWith("go:")?`<a class="hvt" href="#/c/${h_.slice(3)}" data-go="${h_.slice(3)}"><span>${l}</span></a>`:`<a class="hvt${h_==="/members"?" hvpc":""}" href="${h_}"><span>${l}</span></a>`).join("")}
 /* v69: one of five films, chosen at random each time the home page opens */
 const FILMS=[{land:1,src:VID,po:"i/x.3314cae56ce8.jpg"},{land:1,src:"v/film-yellow.mp4",po:"i/x.911296f008ff.jpg"},{land:1,src:"v/film-blue.mp4",po:"i/x.5648ec65599d.jpg"},{land:1,src:"v/film-white.mp4",po:"i/x.f4712bf9f601.jpg"}];
 let FILMI=0,FILMN=0;
@@ -3980,7 +3983,7 @@ function filmPrep(vd){if(!vd||vd._prep)return;vd._prep=1;try{vd.muted=true;vd.de
   go()}
 function vidTop(){{const v0=document.querySelector(".hvtop video");if(v0)filmPrep(v0)}const bar=$(".bar"),v=$(".hvtop");{const ic=document.querySelector("#menuB2 circle");if(ic){const r=ic.getBoundingClientRect();document.documentElement.style.setProperty("--dotx",(r.left+r.width/2-3.5)+"px")}}if(bar)document.documentElement.style.setProperty("--hdh",bar.offsetHeight+"px");
   if(v){v.querySelectorAll(".hvt").forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();v.querySelectorAll(".hvt").forEach(q=>q.classList.toggle("tap",q===a));
-      setTimeout(()=>{if(a.dataset.go&&onIndex){openIdx();requestAnimationFrame(()=>requestAnimationFrame(()=>{goCat(a.dataset.go,false);setTimeout(()=>goCat(a.dataset.go,false),350)}))}else location.hash=a.getAttribute("href");setTimeout(()=>a.classList.remove("tap"),900)},380)});
+      setTimeout(()=>{if(a.dataset.go&&onIndex){openIdx();requestAnimationFrame(()=>requestAnimationFrame(()=>{goCat(a.dataset.go,false);setTimeout(()=>goCat(a.dataset.go,false),350)}))}else{const h_=a.getAttribute("href");if(/^(https?:|\/)/.test(h_))location.href=h_;else location.hash=h_}setTimeout(()=>a.classList.remove("tap"),900)},380)});
     const vd=v.querySelector("video"),bf=parseFloat(v.dataset.bright);if(vd&&onIndex){v.querySelectorAll("video").forEach(vv=>{const sl=()=>{vv.playbackRate=(vv.closest("#idx")&&FILMS[FILMI]&&FILMS[FILMI].rate)||.6};sl();vv.addEventListener("loadedmetadata",sl);vv.addEventListener("play",sl)})}
     if(vd&&bf){const upd=()=>{if(v._smp)return;const on=vd.currentTime>=bf;v.classList.toggle("bright",on);document.body.classList.toggle("vbright",on)};vd.addEventListener("timeupdate",upd);vd.addEventListener("seeked",upd)}
     else document.body.classList.remove("vbright");
