@@ -38,43 +38,40 @@ function loginPage(state) {
 :root{color-scheme:dark;--ink:#d8d8d3;--dim:#6f6f6b}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:"IBM Plex Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100%;overflow-x:hidden}
-.art{position:relative;order:2;min-height:100vh;overflow:hidden;background:#000}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.82);transform:scale(1.04);animation:art 3.4s ease-out both}
-.art::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,transparent 70%,rgba(0,0,0,.6));pointer-events:none}
-@keyframes art{from{opacity:0;transform:scale(1.1)}}
-.side{position:relative;order:1;display:flex;flex-direction:column;justify-content:center;padding:12vh 6vw 12vh 8vw}
+.wrap{display:flex;align-items:center;justify-content:center;min-height:100%;overflow-x:hidden}
+.side{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16vh 28px}
 .names{margin:0;font-weight:200;font-size:clamp(28px,3.2vw,50px);line-height:1.12;letter-spacing:.04em;color:var(--ink);animation:in 2s .5s ease-out both}
 .names span{display:block}
-.names em{display:block;font-style:normal;font-weight:200;font-size:.42em;color:var(--dim);margin:.5em 0 .45em .1em}
+.names em{display:block;font-style:normal;font-weight:200;font-size:.42em;color:var(--dim);margin:.5em 0 .45em}
 .rule{width:44px;height:1px;background:#3a3a38;margin:40px 0 22px;animation:in 2s .8s ease-out both}
 .kick{margin:0;font-size:10px;letter-spacing:.46em;text-transform:uppercase;color:var(--dim);animation:in 2s .9s ease-out both}
-form{margin-top:64px;display:flex;flex-direction:column;align-items:flex-start;width:min(290px,100%);animation:in 2s 1.2s ease-out both}
-input{width:100%;font:inherit;font-size:16px;font-weight:300;letter-spacing:.3em;padding:11px 0;border:0;border-bottom:1px solid #2c2c2a;background:none;color:var(--ink);outline:none;transition:border-color .8s}
+form{margin-top:64px;display:flex;flex-direction:column;align-items:center;width:min(290px,100%);animation:in 2s 1.2s ease-out both}
+input{width:100%;text-align:center;font:inherit;font-size:16px;font-weight:300;letter-spacing:.3em;padding:11px 0;border:0;border-bottom:1px solid #2c2c2a;background:none;color:var(--ink);outline:none;transition:border-color .8s}
 input:focus{border-color:#8f8f8b}
 input::placeholder{color:#4f4f4c;letter-spacing:.44em;text-transform:uppercase;font-size:9px}
 button{display:flex;align-items:center;gap:10px;font:inherit;font-size:10px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;padding:20px 0 4px;border:0;background:none;color:var(--ink);cursor:pointer;transition:color .5s}
 button svg{width:22px;height:10px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 button:hover{color:#fff}button:hover svg{transform:translateX(5px)}
 .m{margin:20px 0 0;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:#9a6a5e}
-.foot{position:absolute;left:8vw;bottom:30px;font-size:9px;letter-spacing:.3em;color:#3f3f3d;text-decoration:none;transition:color .6s}
+.foot{position:fixed;left:0;right:0;width:max-content;margin:auto;bottom:30px;font-size:9px;letter-spacing:.3em;color:#3f3f3d;text-decoration:none;transition:color .6s}
 .foot:hover{color:var(--dim)}
-.dots{position:fixed;left:34px;top:34px;z-index:5;width:30px;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;animation:in 1.6s ease-out both}
-.dots svg{width:14px;height:22px;display:block;margin:auto}
-.menu{position:fixed;inset:0;z-index:4;background:#000;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;opacity:0;pointer-events:none;transition:opacity .6s}
+.dots{position:fixed;left:0;right:0;margin:auto;top:30px;z-index:5;width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;animation:in 1.6s ease-out both}
+.dots svg{width:18px;height:26px;display:block;margin:auto;overflow:visible}
+.dots circle{transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.dots:hover circle:nth-child(1){transform:translateY(-3px)}.dots:hover circle:nth-child(3){transform:translateY(3px)}
+.dots[aria-expanded=true] circle:nth-child(1){transform:translateY(15px)}.dots[aria-expanded=true] circle:nth-child(3){transform:translateY(-15px)}
+.menu{position:fixed;inset:0;z-index:4;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 8vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .6s}
 .menu.on{opacity:1;pointer-events:auto}
-.menu a{display:block;width:max-content;margin:10px 0;font-size:clamp(20px,2.4vw,30px);font-weight:200;letter-spacing:.04em;color:var(--ink);text-decoration:none;transition:color .4s}
+.menu a{display:block;width:max-content;margin:10px auto;font-size:clamp(20px,2.4vw,30px);font-weight:200;letter-spacing:.04em;color:var(--ink);text-decoration:none;transition:color .4s}
 .menu a:hover{color:#fff}
 .menu a.sa{margin-top:38px;font-size:12px;letter-spacing:.3em;color:var(--dim)}
-@media(max-width:760px){.dots{left:16px;top:20px}}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
-@media(max-width:760px){.side{padding:10vh 18px 80px 22px}.names{font-size:clamp(19px,5.6vw,26px)}.names em{margin:.4em 0 .35em}.rule{margin:24px 0 16px;width:32px}.kick{font-size:8px;letter-spacing:.34em}form{margin-top:38px}.names span{white-space:nowrap}.m{font-size:8px}.foot{left:22px;bottom:24px;font-size:8px}.art::after{background:linear-gradient(270deg,transparent 75%,rgba(0,0,0,.5))}}
+@media(max-width:760px){.side{padding:14vh 24px}.names{font-size:clamp(24px,7vw,32px)}.kick{letter-spacing:.38em}form{margin-top:46px}.dots{top:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <button class="dots" type="button" aria-label="Menu" aria-expanded="false" onclick="var m=document.getElementById('mn'),o=m.classList.toggle('on');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 30 44" fill="currentColor"><circle cx="15" cy="7" r="4.05"/><circle cx="15" cy="22" r="4.05"/><circle cx="15" cy="37" r="4.05"/></svg></button>
 <nav class="menu" id="mn" aria-label="Menu"><a href="/members">Love Collection</a><a href="/members">Future Fossils Collection</a><a href="/members#/about">About</a><a href="/#/contact">Contact</a><a class="sa" href="/">Sa Editions &#8599;</a></nav>
 <div class="wrap">
-<div class="art" aria-hidden="true"><img src="/pc/entry.webp" alt=""></div>
 <section class="side">
 <h1 class="names"><span>Alireza Emtiaz</span><em>&amp;</em><span>Saqar Khakdan</span></h1>
 <div class="rule" aria-hidden="true"></div>
