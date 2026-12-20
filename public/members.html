@@ -6177,9 +6177,17 @@ body.a3 main.jp .jpby{display:none!important}
 body.a3 main.jp .pcnum{position:absolute;right:clamp(12px,2.4vw,30px);bottom:30px;z-index:3;width:34px;text-align:center;font-size:8px;letter-spacing:.08em;color:#fff;mix-blend-mode:difference;opacity:.6;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
 body.a3 main.jp .pcpp{bottom:46px}
 /* pages ending on a dark photo: whatever shows below it (phone overscroll, short screens) stays dark */
-html body.a3.ffbg.jpdkb,html body.a3.ffbg.jpdkb #view{background:var(--jpt,#111)!important}
+html body.a3.ffbg.jpdkb,html body.a3.ffbg.jpdkb #view{background:#d6d7db!important}
 html body.a3.ffbg.jpdkb main.ff.jp{background:#d6d7db!important}
 html:has(body.a3.jpdkb) meta{}
+/* pieces where the closing photo fills its bottom: footer lines go below the photo, on its colour */
+html body.a3.jpdkb.jpfb footer{margin-top:0!important;border:0!important;box-shadow:none!important;background:var(--jpt,#111)!important}
+body.a3.jpdkb.jpfb .pcfoot{padding:34px 20px 40px!important}
+/* sub-site index pages: back-to-top arrow like the main site */
+body.a3 .pctop{padding:60px 0 30px}
+body.a3 main.lovec .pctop .totop{color:#d8d8d3}
+body.a3 main.ff .pctop .totop{color:#333}
+body.a3 main.ff .pctop{grid-column:1/-1}
 </style>
 <script id="v-ffc">/* Future Fossils laid out from the 2026 jewellery catalogue: one page per piece, its catalogue photos in catalogue order */
 (function(){if(typeof JSINGLE==="undefined"||typeof IMG==="undefined")return;
@@ -6190,6 +6198,8 @@ const TS={"4":"t004n.6e441c01.webp","8":"t008n.2bbb8d4d.webp","11":"t011m.5075be
 G.forEach((g,i)=>{const h=H[i],t="fft"+h;IMG[t]=B+(TS[h]||("t"+pd(h)+".webp"+V));JSINGLE.push(t);
  FFG[t]=[h].concat(g.filter(p=>p!==h)).map(p=>{const k="ffp"+p;IMG[k]=B+(PN[p]||("p"+pd(p)+".webp"+V));if(D[p])FFD[k]=D[p];return k})});
 {const J=JSINGLE.slice(),top=[28,30],end=[21,23,2,3,6,7,8,9,13],ord=top.concat(J.map((_,i)=>i).filter(i=>!top.includes(i)&&!end.includes(i))).concat(end);JSINGLE.length=0;ord.forEach(i=>{if(J[i])JSINGLE.push(J[i])});
+ /* photos that do not belong: 34 on piece 32, the first dark photo (81) on piece 15 */
+ {const RM={fft32:["ffp34"],fft79:["ffp81"]};for(const t in RM)if(FFG[t])FFG[t]=FFG[t].filter(q=>!RM[t].includes(q))}
  /* pieces shown as 24 and 25 are one piece */
  {const A="fft143",Bk="fft145";if(FFG[A]&&FFG[Bk]){FFG[A]=FFG[A].concat(FFG[Bk]);const x=JSINGLE.indexOf(Bk);if(x>=0)JSINGLE.splice(x,1)}}}
 if(/^#\/jewellery/.test(location.hash)&&typeof renderJewel==="function")renderJewel();
@@ -6237,6 +6247,7 @@ if(/^#\/jewellery/.test(location.hash)&&typeof renderJewel==="function")renderJe
     const ft=document.getElementById("foot");
     if(ft&&!ft.querySelector(".pcfoot"))ft.insertAdjacentHTML("beforeend",'<div class="pcfoot" dir="ltr"><span>© 2026 Alireza Emtiaz &amp; Saqar Khakdan</span><a href="https://sa-editions.com/">sa-editions.com</a></div>');
     document.body.classList.toggle("ffbg",!!document.querySelector("#view main.ff"));
+    {const ix=document.querySelector("#view main.lovec,#view main.ff:not(.jp)");if(ix&&!ix.querySelector(".totopw")){ix.insertAdjacentHTML("beforeend",'<div class="totopw pctop"><button type="button" class="totop" aria-label="Top"><svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M12 38V3"/><path d="M4 11l8-8 8 8"/></svg></button></div>');const b=ix.querySelector(".pctop .totop");b.onclick=()=>{if(typeof slowTop==="function")slowTop();else scrollTo({top:0,behavior:"smooth"})}}}
     /* Love Seat piece pages: same presentation as the Future Fossils piece pages */
     {const lp=document.querySelector("#view main.lovep"),m=location.hash.match(/^#\/love\/(\d+)/);
      if(lp&&m&&!lp.classList.contains("jp")&&typeof LS!=="undefined"){const n=+m[1],x=LS[n];if(x){
@@ -6268,7 +6279,7 @@ if(/^#\/jewellery/.test(location.hash)&&typeof renderJewel==="function")renderJe
        const FD=window.FFD||{},sl=sl0.filter(q=>!FD[q]),dk=sl0.filter(q=>FD[q]);if(!sl.length&&dk.length)sl.push(dk.shift());
        const slides=sl.flatMap(q=>SPL[q]?SPL[q].map(u=>({src:u})):[{src:IMG[q],bg:FD[q]||""}]);
        ff.innerHTML=`<p class="jpback"><a href="#/jewellery">\u2190 Index</a></p>${pcCar(slides)}<header class="jphead"><p class="jpkick">Future Fossils</p><h1 class="jpnum">${num}</h1><p class="jpby">Alireza Emtiaz &amp; Saqar Khakdan</p></header>${(FFX[n]||[]).map(q=>`<figure class="jpband jpx" style="background:${DARK[q]||""}"><img src="${q==="jn2"?"members/i/jn2w.e575e5e7bf.webp":IMG[q]}" alt=""></figure>`).join("")}<div class="jptail"><dl class="jpspec"><div><dt>${fa?"مجموعه":"Collection"}</dt><dd>Future Fossils</dd></div><div><dt>${fa?"هنرمندان":"Artists"}</dt><dd dir="ltr">Alireza Emtiaz &amp; Saqar Khakdan</dd></div>${({fft18:["Ring","انگشتر"]})[k]?`<div><dt>${fa?"نوع":"Type"}</dt><dd>${({fft18:["Ring","انگشتر"]})[k][fa?1:0]}</dd></div>`:""}<div><dt>${fa?"جنس":"Material"}</dt><dd>${fa?"برنز":"Bronze"}</dd></div><div><dt>${fa?"تیراژ":"Edition"}</dt><dd>${fa?"۹ + ۱ نسخهٔ هنرمند (AP)":"Edition of 9 + 1 AP"}</dd></div></dl><nav class="jpnav">${n>0?`<a href="#/jewellery/${n-1}">\u2190 ${String(n).padStart(2,"0")}</a>`:"<span></span>"}<a href="#/jewellery">${fa?"همهٔ قطعه‌ها":"All pieces"}</a>${n<N-1?`<a href="#/jewellery/${n+1}">${String(n+2).padStart(2,"0")} \u2192</a>`:"<span></span>"}</nav></div>${dk.map(q=>`<figure class="jpband jpdark" style="background:${FD[q]}"><img src="${IMG[q]}" alt="" loading="lazy"></figure>`).join("")}`;
-       {const lastc=dk.length?FD[dk[dk.length-1]]:"";if(lastc){document.body.style.setProperty("--jpt",lastc);document.documentElement.style.setProperty("--jpt",lastc)}document.body.classList.toggle("jpdkb",!!lastc);document.body.classList.toggle("jplb",!lastc)}
+       document.body.classList.toggle("jpfb",!!({fft18:1,fft42:1,fft62:1,fft70:1,fft74:1})[k]);{const lastc=dk.length?FD[dk[dk.length-1]]:"";if(lastc){document.body.style.setProperty("--jpt",lastc);document.documentElement.style.setProperty("--jpt",lastc)}document.body.classList.toggle("jpdkb",!!lastc);document.body.classList.toggle("jplb",!lastc)}
        requestAnimationFrame(()=>document.querySelectorAll(".pctrack").forEach(t=>{t.scrollLeft=0}));scrollTo(0,0)}}}
     {const ff=document.querySelector("#view main.ff"),ph=ff&&ff.querySelector("p.phil");if(ph&&!ff.querySelector(".fftext")){const fa=(typeof L!=="undefined"&&L==="fa");ph.insertAdjacentHTML("afterend",fa?'<p class="fftext" dir="rtl">«فسیل‌های آینده» جایی میان استخوان، حشره و معماری ایستاده‌اند؛ گویی بقایای جانداری‌اند که هنوز زاده نشده است. پتینهٔ سبزآبی همچون زنگار زمان بر آن‌ها نشسته و لبه‌های طلایی‌شان رو به آینده دارد. ارگانیک در ظاهر و شکل‌گرفته با مدل‌سازی دیجیتال، هر قطعه مجسمه‌ای است برای بدن: نه فقط برای دیده شدن، که برای حس کردن و پوشیدن.</p>':'<p class="fftext">Future Fossils sit somewhere between bone, insect and architecture, like the remains of a creature that has not yet existed. A blue-green patina settles on them as the residue of time, while their gilded edges point forward. Organic in appearance and shaped through digital modelling, each piece is a sculpture made for the body: not only to be seen, but to be felt and worn.</p>')}}
     document.querySelectorAll(".jsg").forEach(a=>{const m=(a.querySelector("img")||{}).getAttribute?.("src")||"";if(/\/jn2\./.test(m))a.classList.add("jdark","jd2");if(/\/jn3\./.test(m))a.classList.add("jdark","jd3")});
@@ -6279,7 +6290,7 @@ if(/^#\/jewellery/.test(location.hash)&&typeof renderJewel==="function")renderJe
   addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
   /* piece pages: photos in a sideways slider; a tap moves to the next photo (the last one stays) */
   document.addEventListener("touchstart",e=>{const c=e.target.closest&&e.target.closest(".pccar");if(c)c.classList.add("pcused")},{passive:true});
-  window.pcH=tr=>{const i=Math.round(tr.scrollLeft/tr.clientWidth),sl=tr.children[i],im=sl&&sl.querySelector("img");if(im&&im.naturalWidth){const h=Math.round(im.offsetHeight||tr.clientWidth*im.naturalHeight/im.naturalWidth);if(Math.abs((parseFloat(tr.style.height)||0)-h)>2)tr.style.height=h+"px"}};
+  window.pcH=tr=>{let h=0;tr.querySelectorAll("img").forEach(im=>{if(im.naturalWidth)h=Math.max(h,Math.round(im.offsetHeight||tr.clientWidth*im.naturalHeight/im.naturalWidth))});if(h&&Math.abs((parseFloat(tr.style.height)||0)-h)>2)tr.style.height=h+"px"};
   document.addEventListener("load",e=>{const t=e.target;if(t.tagName==="IMG"&&t.closest(".pctrack"))pcH(t.closest(".pctrack"))},true);
   addEventListener("resize",()=>document.querySelectorAll(".pctrack").forEach(pcH));
   const PSV='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5.5" width="3.4" height="13" rx="1"/><rect x="13.6" y="5.5" width="3.4" height="13" rx="1"/></svg>',PLV='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.8v12.4c0 .8.9 1.3 1.6.9l9.6-6.2c.6-.4.6-1.3 0-1.7L9.6 4.9C8.9 4.5 8 5 8 5.8z"/></svg>';
