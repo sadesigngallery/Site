@@ -6206,6 +6206,7 @@ G.forEach((g,i)=>{const h=H[i],t="fft"+h;IMG[t]=B+(TS[h]||("t"+pd(h)+".webp"+V))
  /* pieces shown as 24 and 25 are one piece */
  {const A="fft143",Bk="fft145";if(FFG[A]&&FFG[Bk]){FFG[A]=FFG[A].concat(FFG[Bk]);const x=JSINGLE.indexOf(Bk);if(x>=0)JSINGLE.splice(x,1)}}}
 /* index places 2 and 15 swapped */ {const a=JSINGLE.indexOf("fft133"),b=JSINGLE.indexOf("fft79");if(a>=0&&b>=0){JSINGLE[a]="fft79";JSINGLE[b]="fft133"}}
+/* piece shown as 29 moved to place 1 */ {const i=JSINGLE.indexOf("fft11");if(i>0){JSINGLE.splice(i,1);JSINGLE.unshift("fft11")}}
 if(/^#\/jewellery/.test(location.hash)&&typeof renderJewel==="function")renderJewel();
 })();</script>
 <style id="v-ffc-css">html body.a3 main.ff.jp .pctrack .pcs img{max-height:88vh!important;width:auto!important;max-width:100vw!important}</style>
