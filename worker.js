@@ -8,6 +8,10 @@
 // signs the visitor out, so the password is asked for again on every return.
 
 const COOKIE = "sa_members";
+// sa-editions.com/EMTIAZ-KHAKDAN is a second address for the private collections: same page, same password,
+// and the address bar keeps the name (any letter case, with or without a closing slash).
+const ALIAS = "/EMTIAZ-KHAKDAN";
+const isAlias = (p) => p.replace(/\/+$/, "").toLowerCase() === ALIAS.toLowerCase();
 
 const enc = new TextEncoder();
 async function tokenOf(password) {
@@ -31,7 +35,7 @@ function cookieOf(req) {
 const setCookie = (t) => `${COOKIE}=${t}; Path=/; HttpOnly; Secure; SameSite=Lax`;
 const clearCookie = `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
 
-function loginPage(state) {
+function loginPage(state, next) {
   const msg = state === "wrong" ? `<p class="m">Incorrect password</p>`
     : state === "unset" ? `<p class="m">Not open yet</p>` : "";
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -84,7 +88,7 @@ form button:hover{color:#fff}form button:hover svg{transform:translateX(5px)}
 <h1 class="names"><span>Alireza Emtiaz</span><em>&amp;</em><span>Saqar Khakdan</span></h1>
 <div class="rule" aria-hidden="true"></div>
 <p class="kick">Private Collections</p>
-<form method="post" action="/members/login" onsubmit="this.classList.add('busy')"><input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" autofocus required><button type="submit">Enter<svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></button></form>
+<form method="post" action="/members/login" onsubmit="this.classList.add('busy')">${next ? `<input type="hidden" name="next" value="${ALIAS}">` : ""}<input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" autofocus required><button type="submit">Enter<svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></button></form>
 ${msg}
 <a class="foot" href="/">sa-editions.com</a>
 </section>
@@ -100,11 +104,12 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const p = url.pathname;
-    const members = p === "/members" || p === "/members.html" || p.startsWith("/members/");
+    const alias = isAlias(p);
+    const members = alias || p === "/members" || p === "/members.html" || p.startsWith("/members/");
     if (!members) return env.ASSETS.fetch(req);
 
     const password = env.MEMBERS_PASSWORD;
-    if (!password) return loginPage("unset");
+    if (!password) return loginPage("unset", alias);
     const want = await tokenOf(password);
 
     if (p === "/members/logout") {
@@ -116,20 +121,21 @@ export default {
         const form = await req.formData().catch(() => null);
         const got = form ? String(form.get("password") || "") : "";
         if (got && same(await tokenOf(got), want)) {
-          return new Response(null, { status: 303, headers: { Location: "/members", "Set-Cookie": setCookie(want), "Cache-Control": "no-store" } });
+          const back = form && isAlias(String(form.get("next") || "")) ? ALIAS : "/members";
+          return new Response(null, { status: 303, headers: { Location: back, "Set-Cookie": setCookie(want), "Cache-Control": "no-store" } });
         }
-        return loginPage("wrong");
+        return loginPage("wrong", form && isAlias(String(form.get("next") || "")));
       }
       return Response.redirect(new URL("/members", url), 303);
     }
 
-    if (!same(cookieOf(req), want)) return loginPage("");
+    if (!same(cookieOf(req), want)) return loginPage("", alias);
 
-    const res = await env.ASSETS.fetch(req);
+    const res = await env.ASSETS.fetch(alias ? new Request(new URL("/members", url), req) : req);
     const h = new Headers(res.headers);
     h.set("Cache-Control", "private, no-store");
     h.set("X-Robots-Tag", "noindex");
-    if (p === "/members" || p === "/members.html") h.append("Set-Cookie", setCookie(want)); // stay signed in
+    if (alias || p === "/members" || p === "/members.html") h.append("Set-Cookie", setCookie(want)); // stay signed in
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
   },
 };

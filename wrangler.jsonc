@@ -1,6 +1,6 @@
 {
   // Cloudflare Workers Builds deploys public/ as static assets.
-  // Only /members (the private collections) runs worker.js first, to ask for the password;
+  // Only /members (the private collections) and its second address /EMTIAZ-KHAKDAN run worker.js first, to ask for the password;
   // every other request is served straight from public/ as before.
   "name": "site",
   "compatibility_date": "2026-06-01",
@@ -9,6 +9,6 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/members", "/members.html", "/members/*"]
+    "run_worker_first": ["/members", "/members.html", "/members/*", "/EMTIAZ-KHAKDAN", "/EMTIAZ-KHAKDAN/", "/emtiaz-khakdan", "/emtiaz-khakdan/", "/Emtiaz-Khakdan", "/Emtiaz-Khakdan/"]
   }
 }
